@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FP2級 完全まとめテキスト（2026〜2027年度版・暗記ブランク対応）</title>
+  <title>FP2級 完全まとめテキスト（2026〜2027年度版・完全網羅版）｜法令基準日：2026年4月1日</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans JP -->
@@ -20,11 +20,11 @@
 
     /* スティッキーヘッダー分のアンカーオフセット */
     section[id^="ch"] {
-      scroll-margin-top: 132px;
+      scroll-margin-top: 136px;
     }
     @media (min-width: 768px) {
       section[id^="ch"] {
-        scroll-margin-top: 112px;
+        scroll-margin-top: 118px;
       }
     }
 
@@ -32,8 +32,8 @@
     .blank {
       display: inline-block;
       position: relative;
-      padding: 0.05em 0.45em;
-      margin: 0 0.12em;
+      padding: 0.04em 0.42em;
+      margin: 0 0.1em;
       border-radius: 0.375rem;
       border: 1.5px dashed #e11d48;
       background-color: #ffe4e6;
@@ -80,23 +80,29 @@
     }
 
     /* 比較表のカスタムスタイル */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      -webkit-overflow-scrolling: touch;
+    }
     .study-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      min-width: 580px;
+      font-size: 0.875rem;
+      min-width: 560px;
     }
     .study-table thead th {
       background-color: #1B365D;
       color: #ffffff;
       font-weight: 700;
       text-align: left;
-      padding: 0.65rem 0.85rem;
+      padding: 0.6rem 0.8rem;
       border: 1px solid #1B365D;
       white-space: nowrap;
     }
     .study-table tbody td {
-      padding: 0.65rem 0.85rem;
+      padding: 0.6rem 0.8rem;
       border: 1px solid #cbd5e1;
       vertical-align: top;
       background-color: #ffffff;
@@ -105,7 +111,7 @@
       background-color: #f8fafc;
     }
 
-    /* スクロールバーの視認性向上（ナビゲーション用） */
+    /* スクロールバー非表示（ナビ用） */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -114,21 +120,27 @@
       scrollbar-width: none;
     }
 
-    /* 印刷用スタイル */
+    /* 印刷用スタイル（赤シート対応で全展開） */
     @media print {
-      header.sticky-bar, #backToTop {
+      header.sticky-bar, #backToTop, .chapter-controls {
         display: none !important;
       }
       body {
         background-color: #ffffff;
       }
+      section {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
       .blank {
-        border: 1px solid #fda4af;
+        border: none;
         background-color: transparent;
-        color: #C82333;
+        color: #C82333 !important;
+        padding: 0;
+        margin: 0;
       }
       .blank::after {
-        content: none;
+        content: none !important;
       }
     }
   </style>
@@ -136,21 +148,20 @@
 <body class="antialiased">
 
   <!-- ==================== 固定ヘッダー（スティッキーバー） ==================== -->
-  <header class="sticky-bar sticky top-0 z-50 bg-[#1B365D] text-white shadow-lg border-b border-slate-700">
+  <header class="sticky-bar sticky top-0 z-50 bg-[#0F2544] text-white shadow-lg border-b border-slate-700">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
-      <!-- 上段：タイトル・進捗・全操作ボタン -->
+      <!-- 上段：タイトル・全体操作ボタン -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-extrabold rounded bg-amber-400 text-[#1B365D]">2026-2027</span>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight">FP2級 完全まとめテキスト</h1>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="shrink-0 inline-flex items-center justify-center px-2 py-0.5 text-xs font-extrabold rounded bg-amber-400 text-[#0F2544]">2026-2027</span>
+          <h1 class="text-xs sm:text-sm md:text-base font-extrabold tracking-tight truncate">FP2級 完全まとめテキスト（完全網羅版）｜法令基準日：2026年4月1日</h1>
         </div>
 
-        <!-- コントロールボタン -->
-        <div class="flex items-center gap-2">
-          <button id="btnHideAll" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-95 transition text-white border border-slate-500">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="btnHideAll" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-95 transition text-white border border-slate-500">
             すべて隠す
           </button>
-          <button id="btnShowAll" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 transition text-white shadow">
+          <button id="btnShowAll" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 transition text-white shadow">
             すべて表示
           </button>
         </div>
@@ -158,11 +169,10 @@
 
       <!-- 中段：進捗バー -->
       <div class="mt-2 flex items-center gap-3">
-        <span id="progressText" class="text-xs font-semibold text-slate-200 whitespace-nowrap">表示中：0 / 0 箇所</span>
+        <span id="progressText" class="text-xs font-semibold text-slate-200 whitespace-nowrap">表示中: 0 / 0 箇所 (0%)</span>
         <div class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden">
           <div id="progressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%;"></div>
         </div>
-        <span id="progressPercent" class="text-xs font-bold text-emerald-300 w-9 text-right">0%</span>
       </div>
 
       <!-- 下段：第1章〜第6章 クイックジャンプナビ -->
@@ -185,16 +195,17 @@
       <div class="flex flex-wrap items-center gap-2 mb-3">
         <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-[#1B365D] text-white">法令基準日：2026年4月1日</span>
         <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-rose-100 text-rose-700">2026年6月〜2027年5月 CBT試験対応</span>
+        <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">印刷時は赤シート対応で自動全展開</span>
       </div>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B365D] mb-2">FP2級 全6分野 インタラクティブ暗記テキスト</h2>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B365D] mb-2">FP2級 全6分野 完全網羅・暗記ブランクテキスト</h2>
       <p class="text-sm sm:text-base text-slate-600 mb-4">
-        丸暗記ではなく「本質」から理解するための完全まとめ資料です。ピンク色の <span class="blank">ブランク</span> をクリック（またはタップ）すると、答えの赤文字が表示されます。もう一度クリックすると隠せます。
+        学科・実技で問われる重要数値・期間・要件・キーワードをすべて網羅した完全版です。ピンク色の <span class="blank">ブランク</span> をクリック（またはタップ／Enter・Spaceキー）すると答えの赤文字が表示されます。もう一度押すと隠せます。
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-        <div class="p-2.5 rounded-lg bg-amber-50 border-l-4 border-amber-500 text-amber-900"><strong>★ 法改正ハイライト</strong>：最新改正の要点</div>
-        <div class="p-2.5 rounded-lg bg-blue-50 border-l-4 border-blue-600 text-blue-900"><strong>【本質】</strong>：仕組み・イメージの理解</div>
-        <div class="p-2.5 rounded-lg bg-rose-50 border-l-4 border-rose-600 text-rose-900"><strong>頻出ひっかけ</strong>：試験で狙われる罠</div>
-        <div class="p-2.5 rounded-lg bg-slate-100 border-l-4 border-slate-500 text-slate-700"><strong>【基準外注意】</strong>：4/1時点未施行の改正</div>
+        <div class="p-2.5 rounded-lg bg-[#FFFBEB] border-l-4 border-[#D97706] text-amber-900"><strong>★ 法改正ハイライト</strong>：4/1基準の最新改正</div>
+        <div class="p-2.5 rounded-lg bg-[#EFF6FF] border-l-4 border-[#2563EB] text-blue-900"><strong>【本質】</strong>：仕組み・イメージの理解</div>
+        <div class="p-2.5 rounded-lg bg-[#FEF2F2] border-l-4 border-[#DC2626] text-rose-900"><strong>頻出ひっかけ</strong>：試験で狙われる罠</div>
+        <div class="p-2.5 rounded-lg bg-[#F3F4F6] border-l-4 border-[#6B7280] text-slate-700"><strong>【基準外注意】</strong>：4/1時点未施行の改正</div>
       </div>
     </div>
 
@@ -202,39 +213,43 @@
     <!-- 第1章：ライフプランニングと資金計画 -->
     <!-- ===================================================================== -->
     <section id="ch1" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4">
-        <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 01</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold">第1章 ライフプランニングと資金計画</h2>
+      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 01</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">第1章 ライフプランニングと資金計画</h2>
+        </div>
+        <div class="chapter-controls flex items-center gap-1.5">
+          <button type="button" data-chapter-hide="ch1" class="px-2.5 py-1 text-xs font-bold rounded bg-white/15 hover:bg-white/25 transition">この章を隠す</button>
+          <button type="button" data-chapter-show="ch1" class="px-2.5 py-1 text-xs font-bold rounded bg-rose-600 hover:bg-rose-500 transition">この章を表示</button>
+        </div>
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
         <!-- 法改正ハイライト -->
-        <div class="rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 p-4">
+        <div class="rounded-xl bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-[#D97706] p-4">
           <h3 class="text-sm sm:text-base font-extrabold text-amber-900 mb-2">★ 2026年4月1日基準 重要法改正ハイライト</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-            <li><strong>在職老齢年金の支給停止調整額</strong>：51万円 → <span class="blank">65万円</span>に大幅引き上げ（2026年4月施行）。</li>
+            <li><strong>在職老齢年金の支給停止調整額</strong>：65歳以降も厚生年金加入で働く場合の基準額が51万円 → <span class="blank">65万円</span>に大幅引上げ（2026年4月施行）。</li>
             <li><strong>離婚時の年金分割の請求期限</strong>：離婚後2年以内 → <span class="blank">5年以内</span>に延長（2026年4月施行）。</li>
-            <li><strong>子ども・子育て支援金制度の開始</strong>：全公的医療保険料に上乗せ徴収開始（被用者保険は<span class="blank">0.23%</span>を労使折半、2026年4月施行）。</li>
-            <li><strong>フラット35の要件緩和</strong>：融資限度額が8,000万円 → <span class="blank">1億2,000万円</span>、一戸建ての床面積要件が70㎡ → <span class="blank">50㎡以上</span>に緩和（2026年4月施行）。</li>
-            <li><strong>企業型DCのマッチング拠出</strong>：加入者掛金が事業主掛金を超えられない制限を<span class="blank">撤廃</span>（2026年4月施行）。</li>
-            <li><strong>雇用保険の改正（2025年4月・10月施行）</strong>：自己都合退職の給付制限が原則<span class="blank">1ヵ月</span>に短縮、<span class="blank">出生後休業支援給付金</span>・<span class="blank">育児時短就業給付金</span>・<span class="blank">教育訓練休暇給付金</span>を創設。</li>
+            <li><strong>子ども・子育て支援金制度開始</strong>：全公的医療保険に上乗せ徴収開始（被用者保険は<span class="blank">0.23%</span>を労使折半、全額<span class="blank">社会保険料控除</span>対象）。</li>
+            <li><strong>フラット35の要件緩和</strong>：融資上限が8,000万円 → <span class="blank">1億2,000万円</span>、一戸建ての床面積要件が70㎡ → <span class="blank">50㎡以上</span>に緩和（2026年4月施行）。</li>
+            <li><strong>企業型DCマッチング拠出</strong>：加入者掛金が事業主掛金を超えられない制限を<span class="blank">撤廃</span>（2026年4月施行）。</li>
+            <li><strong>雇用保険改正（2025年4月・10月）</strong>：自己都合退職の給付制限が原則<span class="blank">1ヵ月</span>に短縮（リスキリングで解除）、<span class="blank">出生後休業支援給付金</span>・<span class="blank">育児時短就業給付金</span>・<span class="blank">教育訓練休暇給付金</span>を創設。</li>
             <li><strong>令和8年度（2026年度）の年金数値</strong>：老齢基礎年金（満額）年額<span class="blank">847,300円</span>（月額70,608円）、国民年金保険料月額<span class="blank">17,920円</span>。</li>
           </ul>
         </div>
-
-        <!-- 基準外注意 -->
-        <div class="rounded-xl bg-slate-100 border border-slate-300 border-l-4 border-l-slate-500 p-3.5 text-xs sm:text-sm text-slate-700">
-          <strong>【注意：2026年4月1日基準では「基準外」の改正】</strong><br>
-          高額療養費制度の見直し（2026年8月〜）、社会保険の106万円の壁撤廃（2026年10月〜）、iDeCoの加入年齢70歳拡大・拠出上限引き上げ（2026年12月〜）は2026年4月1日時点では未施行のため、原則として2027年6月以降の試験範囲となります。
+        <div class="rounded-xl bg-[#F3F4F6] border border-slate-300 border-l-4 border-l-[#6B7280] p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>【基準外注意】</strong>高額療養費制度の見直し（2026年8月〜）、社会保険の106万円の壁撤廃（2026年10月〜）、iDeCo加入年齢70歳拡大・拠出上限引上げ（2026年12月〜）は2026年4月1日時点では未施行のため基準外です。
         </div>
 
         <!-- 1. FPの職業倫理と関連法規 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. FPの職業倫理と関連法規</h3>
-          <div class="rounded-xl bg-blue-50 border-l-4 border-blue-600 p-3.5 text-sm text-slate-800">
-            <strong>【本質】</strong>FPは「お金のホームドクター」であり、各士業の独占業務には踏み込めません。<span class="blank">一般論の解説・仮定のシミュレーションまではOK、個別具体的な判断・書類作成・代行はNG</span>がすべての基準です。
+          <p class="text-sm">FPのプランニングは<strong>6ステップ</strong>（①顧客との関係確立と明確化 → ②顧客データ収集と目標明確化 → ③顧客のファイナンス状態の分析・評価 → ④プランの検討・作成と提示 → ⑤プランの実行援助 → ⑥プランの定期的見直し）で進めます。</p>
+          <div class="rounded-xl bg-[#EFF6FF] border-l-4 border-[#2563EB] p-3.5 text-sm text-slate-800">
+            <strong>【本質】</strong>FPは「お金のホームドクター」であり、各士業の独占業務（個別具体的な実務）には踏み込めません。<span class="blank">一般論の解説・仮定の試算まではOK、個別具体的な判断・書類作成・手続き代行はNG</span>がすべての線引き基準です。
           </div>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -251,13 +266,13 @@
                 </tr>
                 <tr>
                   <td class="font-bold">弁護士法</td>
-                  <td>法律事務の取り扱い、遺産分割協議の代理・仲裁（報酬目的）</td>
+                  <td>法律事務の取り扱い、遺産分割協議の代理・仲裁（<span class="blank">報酬目的の非弁行為</span>）</td>
                   <td>民法などの一般的な解説、遺言書作成の一般的なアドバイス</td>
                 </tr>
                 <tr>
                   <td class="font-bold">保険業法</td>
                   <td>保険の募集・勧誘・契約締結の媒介</td>
-                  <td>既存の保険証券の分析、必要保障額の算出、一般的な商品解説</td>
+                  <td>既存保険証券の分析、必要保障額の算出、一般的な商品解説</td>
                 </tr>
                 <tr>
                   <td class="font-bold">金融商品取引法</td>
@@ -277,27 +292,24 @@
               </tbody>
             </table>
           </div>
-          <div class="rounded-xl bg-rose-50 border-l-4 border-rose-600 p-3.5 text-sm text-slate-800">
-            <strong>頻出ひっかけ：</strong>税理士法違反は<span class="blank">無償（無料）であってもNG</span>。保険募集人資格がないFPでも、必要保障額の試算や一般的な見直しアドバイスは可能。
+          <div class="rounded-xl bg-[#FEF2F2] border-l-4 border-[#DC2626] p-3.5 text-sm text-slate-800">
+            <strong>頻出ひっかけ：</strong>税理士法違反は<span class="blank">無償（無料）であってもNG</span>。保険募集人資格がなくても必要保障額の算出や見直しアドバイスは可能。
           </div>
         </div>
 
         <!-- 2. ライフプランニングの手法と6つの係数 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">2. ライフプランニングの手法と6つの係数</h3>
-          <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-4 text-sm font-bold text-slate-900 space-y-1">
+          <div class="rounded-xl border-2 border-slate-300 bg-[#F8FAFC] p-4 text-sm font-bold text-slate-900 space-y-1">
             <div>可処分所得 ＝ 年収 −（<span class="blank">所得税 ＋ 住民税 ＋ 社会保険料</span>）</div>
             <div>n年後の金額 ＝ 現在の金額 × (1 ＋ 変動率)<sup>n</sup></div>
             <div>当年末の金融資産残高 ＝ 前年末の金融資産残高 × (1 ＋ 運用利率) ＋ 当年の年間収支</div>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
             <li><strong>ひっかけ</strong>：可処分所得の計算で、生命保険料・住宅ローン返済額・食費などは<span class="blank">引かない</span>。</li>
-            <li><strong>個人バランスシート</strong>：資産も負債も作成時点の<span class="blank">時価</span>で評価（生命保険は<span class="blank">解約返戻金相当額</span>）。純資産＝資産合計−負債合計。</li>
+            <li><strong>個人バランスシート</strong>：資産も負債も作成時点の<span class="blank">時価</span>で評価（生命保険は<span class="blank">解約返戻金相当額</span>、住宅ローンは残高）。純資産＝資産合計−負債合計。</li>
           </ul>
-          <div class="rounded-xl bg-blue-50 border-l-4 border-blue-600 p-3.5 text-sm">
-            <strong>【本質】</strong>6つの係数は「①一括か積立（年金）か」「②今を求めるか将来を求めるか」の2軸で整理すると絶対に迷いません。
-          </div>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -340,7 +352,7 @@
               </tbody>
             </table>
           </div>
-          <p class="text-sm"><strong>逆数の関係：</strong>終価 ⇔ 現価 ／ 年金終価 ⇔ 減債基金 ／ 資本回収 ⇔ 年金現価。<br>
+          <p class="text-sm"><strong>逆数関係：</strong>終価⇔現価 ／ 年金終価⇔減債基金 ／ 資本回収⇔年金現価。<br>
           <strong>実技計算ステップ例：</strong>「現在100万円あり、さらに毎年50万円を10年間、年利2%で複利運用した10年後の合計」⇒ ①100万円×<span class="blank">終価係数</span> ＋ ②50万円×<span class="blank">年金終価係数</span>を合算。</p>
         </div>
 
@@ -349,17 +361,19 @@
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">3. 社会保険制度（医療・介護・労災・雇用）</h3>
           <h4 class="font-bold text-[#1B365D]">① 公的医療保険（健康保険・国民健康保険・後期高齢者医療）</h4>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>被扶養者の要件</strong>：年収<span class="blank">130万円未満</span>（60歳以上・障害者は<span class="blank">180万円未満</span>）かつ被保険者の年収の<span class="blank">1/2未満</span>。※短時間労働者（週<span class="blank">20時間以上</span>・月額<span class="blank">8.8万円以上</span>・学生以外・従業員<span class="blank">51人以上</span>企業）は原則自ら社会保険加入（106万円の壁）。</li>
-            <li><strong>自己負担割合</strong>：就学前<span class="blank">2割</span>、就学後〜69歳<span class="blank">3割</span>、70〜74歳<span class="blank">2割</span>（現役並み3割）、75歳以上<span class="blank">1割</span>（一定以上2割、現役並み3割）。</li>
-            <li><strong>高額療養費制度</strong>：1ヵ月（<span class="blank">暦月：1日〜末日</span>）の上限超過分を払戻し。直近12ヵ月に3回以上該当で4回目から上限引下げ（<span class="blank">多数回該当</span>）。一般所得者上限：<span class="blank">80,100円＋(総医療費−267,000円)×1%</span>（多数回該当44,400円）。世帯合算は同月<span class="blank">21,000円以上</span>（70歳以上は制限なし）。<span class="blank">差額ベッド代・入院食事代・先進医療技術料は対象外</span>。</li>
-            <li><strong>傷病手当金（健康保険のみ）</strong>：業務外の病気・ケガで連続<span class="blank">3日間</span>休んだ（待期）後、<span class="blank">4日目</span>から標準報酬月額平均÷30×<span class="blank">2/3</span>を<span class="blank">通算1年6ヵ月</span>支給。</li>
-            <li><strong>出産育児一時金・出産手当金</strong>：出産育児一時金は1児につき<span class="blank">50万円</span>（産科医療補償未加入48.8万円）。出産手当金は産前<span class="blank">42日</span>（多胎<span class="blank">98日</span>）〜産後<span class="blank">56日</span>まで標準報酬日額の<span class="blank">2/3</span>。</li>
-            <li><strong>任意継続被保険者</strong>：退職日まで継続<span class="blank">2ヵ月以上</span>加入、退職日翌日から<span class="blank">20日以内</span>に申請。最長<span class="blank">2年間</span>、保険料全額自己負担（上限あり）。申出により途中<span class="blank">任意脱退可</span>。</li>
-            <li><strong>子ども・子育て支援金制度（2026年4月開始）</strong>：被用者保険は<span class="blank">0.23%</span>を労使折半。全額<span class="blank">社会保険料控除</span>の対象。</li>
+            <li><strong>国民皆保険3区分</strong>：会社員等は健康保険（協会けんぽ・組合健保）、自営業者等は国民健康保険、75歳以上（一定障害65歳以上）は後期高齢者医療制度。</li>
+            <li><strong>被扶養者要件（健康保険）</strong>：年収<span class="blank">130万円未満</span>（60歳以上・障害者は<span class="blank">180万円未満</span>）かつ被保険者年収の<span class="blank">1/2未満</span>。※短時間労働者（106万円の壁：週<span class="blank">20時間以上</span>・月<span class="blank">8.8万円以上</span>・学生以外・従業員<span class="blank">51人以上</span>企業）は原則自ら社会保険加入。</li>
+            <li><strong>一部負担金割合</strong>：就学前<span class="blank">2割</span>、就学後〜69歳<span class="blank">3割</span>、70〜74歳<span class="blank">2割</span>（現役並み3割）、75歳以上<span class="blank">1割</span>（一定以上2割・現役並み3割）。</li>
+            <li><strong>高額療養費制度</strong>：1ヵ月（<span class="blank">暦月：1日〜末日</span>）の上限超過分を払戻し。一般区分上限：<span class="blank">80,100円＋(総医療費−267,000円)×1%</span>。直近12ヵ月3回以上該当で4回目〜<span class="blank">44,400円</span>（<span class="blank">多数回該当</span>）。世帯合算は同月<span class="blank">21,000円以上</span>（70歳以上制限なし）。<span class="blank">差額ベッド代・入院食事代・先進医療技術料は対象外</span>。</li>
+            <li><strong>高額介護合算療養費制度</strong>：毎年<span class="blank">8月1日〜翌年7月31日</span>の1年間の医療保険＋介護保険の自己負担合算額が年額上限を超えた場合に支給。</li>
+            <li><strong>傷病手当金（健康保険のみ）</strong>：業務外の傷病で連続<span class="blank">3日間</span>休んだ（待期）後、<span class="blank">4日目</span>から直近12ヵ月標準報酬月額平均÷30×<span class="blank">2/3</span>を<span class="blank">通算1年6ヵ月</span>支給（給与・出産手当金・障害厚生年金と差額調整）。</li>
+            <li><strong>出産育児一時金・出産手当金</strong>：出産育児一時金は1児<span class="blank">50万円</span>（産科医療補償未加入48.8万円）。出産手当金は産前<span class="blank">42日</span>（多胎<span class="blank">98日</span>）〜産後<span class="blank">56日</span>まで<span class="blank">2/3</span>。</li>
+            <li><strong>任意継続被保険者</strong>：退職日迄継続<span class="blank">2ヵ月以上</span>加入、退職日翌日から<span class="blank">20日以内</span>申請、最長<span class="blank">2年間</span>、申出による<span class="blank">任意脱退可</span>。</li>
+            <li><strong>子ども・子育て支援金制度</strong>：被用者保険<span class="blank">0.23%</span>を労使折半、全額社会保険料控除対象。</li>
           </ul>
 
           <h4 class="font-bold text-[#1B365D]">② 公的介護保険・労災保険</h4>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -374,7 +388,7 @@
                   <td class="font-bold">第1号被保険者</td>
                   <td><span class="blank">65歳以上</span></td>
                   <td>原因を問わず要介護・要支援認定</td>
-                  <td>原則、年金から天引き（特別徴収：年金年額<span class="blank">18万円以上</span>）</td>
+                  <td>原則年金天引き（特別徴収：年金年額<span class="blank">18万円以上</span>）</td>
                 </tr>
                 <tr>
                   <td class="font-bold">第2号被保険者</td>
@@ -386,29 +400,27 @@
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>介護保険</strong>：保険者は市区町村・特別区。自己負担は原則<span class="blank">1割</span>（一定以上所得者は2割・3割）。</li>
-            <li><strong>労災保険</strong>：業務上・通勤途上の傷病。<span class="blank">保険料は全額事業主負担</span>。パート・アルバイトも適用。療養補償は原則<span class="blank">自己負担ゼロ</span>、休業補償は待期3日後の<span class="blank">4日目</span>から<span class="blank">60%＋特別支給金20%＝80%</span>。</li>
+            <li><strong>介護保険</strong>：保険者は市区町村。要支援1〜2・要介護1〜5。自己負担原則<span class="blank">1割</span>（一定以上2割・3割）。</li>
+            <li><strong>労災保険</strong>：<span class="blank">全額事業主負担</span>。パートも1人雇えば強制適用（中小事業主等の特別加入あり）。通勤災害では日用品購入等の合理的経路の逸脱・中断後に経路へ戻った後は保護対象。療養補償＝原則<span class="blank">自己負担ゼロ</span>、休業補償＝<span class="blank">4日目</span>から<span class="blank">60%＋特別支給金20%＝計80%</span>。</li>
           </ul>
 
           <h4 class="font-bold text-[#1B365D]">③ 雇用保険（2025年法改正の超頻出エリア）</h4>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>適用要件</strong>：週所定労働時間<span class="blank">20時間以上</span>かつ<span class="blank">31日以上</span>の雇用見込み（昼間学生は原則対象外）。</li>
-            <li><strong>基本手当</strong>：原則離職前2年間に被保険者期間<span class="blank">12ヵ月以上</span>（倒産・解雇等の特定受給等は離職前1年間に<span class="blank">6ヵ月以上</span>）。待期<span class="blank">7日間</span>。自己都合退職の給付制限は原則<span class="blank">1ヵ月</span>（過去5年間に2回超は3ヵ月、リスキリング等の対象教育訓練受講で<span class="blank">解除</span>）。受給期間は原則離職日翌日から<span class="blank">1年間</span>。</li>
-            <li><strong>教育訓練給付金</strong>：一般＝費用の<span class="blank">20%</span>（上限<span class="blank">10万円</span>）、特定一般＝<span class="blank">40%</span>（資格＋就職で<span class="blank">50%</span>、上限25万円）、専門実践＝<span class="blank">50%→70%→最大80%</span>（年間上限<span class="blank">64万円</span>）。<br>
-            <strong>教育訓練支援給付金</strong>（45歳未満離職者）は基本手当日額の<span class="blank">60%</span>。<strong>教育訓練休暇給付金</strong>（2025年10月創設）は被保険者期間<span class="blank">5年以上</span>で無給休暇取得時に支給。</li>
-            <li><strong>育児・介護・高年齢</strong>：<strong>育児休業給付金</strong>は開始180日間<span class="blank">67%</span>、181日目以降<span class="blank">50%</span>。<strong>出生後休業支援給付金</strong>は両親とも<span class="blank">14日以上</span>育休取得で最大<span class="blank">28日間</span>、<span class="blank">13%</span>上乗せ（計<span class="blank">80%</span>）。<strong>育児時短就業給付金</strong>は2歳未満の子を養育する時短勤務で最大<span class="blank">10%</span>。<strong>介護休業給付金</strong>は通算<span class="blank">93日</span>・3回上限で<span class="blank">67%</span>。<strong>高年齢雇用継続給付</strong>は60歳時点の75%未満に低下で最大<span class="blank">10%</span>。</li>
+            <li><strong>適用要件・基本手当</strong>：週<span class="blank">20時間以上</span>かつ<span class="blank">31日以上</span>雇用見込み。基本手当は原則離職前2年に<span class="blank">12ヵ月以上</span>（特定受給・特定理由離職者は離職前1年に<span class="blank">6ヵ月以上</span>）。待期<span class="blank">7日</span>。自己都合給付制限は原則<span class="blank">1ヵ月</span>（過去5年2回超は3ヵ月、対象教育訓練受講で<span class="blank">解除</span>）。受給期間原則<span class="blank">1年</span>（延長最長計4年）。</li>
+            <li><strong>再就職手当・高年齢求職者給付金</strong>：再就職手当は所定給付日数の残日数が<span class="blank">1/3以上</span>で<span class="blank">60%</span>、<span class="blank">2/3以上</span>で<span class="blank">70%</span>。高年齢求職者給付金（65歳以上離職）は一時金で被保険者期間1年未満<span class="blank">30日分</span>・1年以上<span class="blank">50日分</span>。</li>
+            <li><strong>教育訓練給付金4種＋休暇給付</strong>：一般＝<span class="blank">20%</span>（上限<span class="blank">10万円</span>）、特定一般＝<span class="blank">40%〜50%</span>（上限25万円）、専門実践＝<span class="blank">50%〜80%</span>（年間上限<span class="blank">64万円</span>）、教育訓練支援給付金（45歳未満離職者）＝基本手当日額の<span class="blank">60%</span>、教育訓練休暇給付金＝被保険者期間<span class="blank">5年以上</span>。</li>
+            <li><strong>育児・介護・高年齢</strong>：育児休業給付金（180日<span class="blank">67%</span>→<span class="blank">50%</span>）、出生後休業支援給付金（両親<span class="blank">14日以上</span>・最大<span class="blank">28日</span>・＋<span class="blank">13%</span>＝計80%）、育児時短就業給付金（2歳未満・最大<span class="blank">10%</span>）、介護休業給付金（通算<span class="blank">93日</span>・3回・<span class="blank">67%</span>）、高年齢雇用継続給付（75%未満低下で最大<span class="blank">10%</span>）。</li>
           </ul>
         </div>
 
         <!-- 4. 公的年金 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 公的年金（老齢・障害・遺族・併給・離婚分割）</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 公的年金（老齢・障害・遺族・併給・離婚分割・ねんきん定期便）</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>被保険者区分</strong>：第1号（20〜60歳未満の自営業等、令和8年度月額<span class="blank">17,920円</span>、付加保険料月<span class="blank">400円</span>→「<span class="blank">200円×納付月数</span>」終身加算※国民年金基金と併用不可）、第2号（会社員・公務員）、第3号（第2号に扶養される配偶者）。</li>
-            <li><strong>免除・猶予・追納</strong>：全額免除（国庫負担<span class="blank">1/2</span>反映）、3/4免除（5/8）、半額免除（3/4）、1/4免除（7/8）。学生納付特例・納付猶予は年金額に<span class="blank">反映されない</span>。追納は過去<span class="blank">10年以内</span>。</li>
-            <li><strong>老齢給付</strong>：受給資格期間は通算<span class="blank">10年以上</span>。老齢基礎年金満額＝<span class="blank">847,300円</span>×(納付等月数÷480)。特別支給の老齢厚生年金（男性S36.4.1以前・女性S41.4.1以前生）。加給年金は厚生年金<span class="blank">20年以上</span>で65歳未満配偶者等がいる場合に加算（令和8年度<span class="blank">423,700円</span>）、配偶者65歳で<span class="blank">振替加算</span>へ移行。</li>
+            <li><strong>2階建て構造・免除・追納</strong>：第1号（20〜60歳未満、令和8年度月額<span class="blank">17,920円</span>、付加保険料月<span class="blank">400円</span>→「<span class="blank">200円×納付月数</span>」終身加算※国民年金基金と併用不可）、第2号（会社員等）、第3号（被扶養配偶者）。免除4段階（全額<span class="blank">1/2</span>・3/4→5/8・半額3/4・1/4→7/8）、猶予・学生納付特例は<span class="blank">年金額不反映</span>。追納は過去<span class="blank">10年以内</span>（3年度目〜加算）。</li>
+            <li><strong>老齢給付</strong>：受給資格期間<span class="blank">10年以上</span>。老齢基礎年金満額＝<span class="blank">847,300円</span>×月数÷480。老齢厚生年金（1ヵ月以上、報酬比例＋経過的加算＋加給年金）。特別支給の老齢厚生年金（厚生年金1年以上、男S36.4.1以前・女S41.4.1以前生）。加給年金は厚生年金<span class="blank">20年以上</span>で65歳未満配偶者<span class="blank">423,700円</span>、配偶者65歳で<span class="blank">振替加算</span>（S41.4.1以前生）へ移行。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -425,22 +437,22 @@
                   <td>60歳〜64歳</td>
                   <td><span class="blank">▲0.4%</span>（S37.4.2以後生）</td>
                   <td>最大<span class="blank">▲24%</span></td>
-                  <td>基礎と厚生を<span class="blank">同時</span>に繰上げ必須。障害基礎・寡婦年金が原則不可。</td>
+                  <td>基礎と厚生を<span class="blank">同時</span>必須。障害基礎・寡婦年金が原則不可。</td>
                 </tr>
                 <tr>
                   <td class="font-bold">繰下げ受給</td>
                   <td>66歳〜<span class="blank">75歳</span></td>
                   <td><span class="blank">＋0.7%</span></td>
                   <td>最大<span class="blank">＋84%</span></td>
-                  <td>基礎と厚生を<span class="blank">別々</span>に繰下げ可能。待機中は加給年金・振替加算なし。</td>
+                  <td>基礎と厚生を<span class="blank">別々</span>可。待機中は加給年金・振替加算なし。</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div class="rounded-xl bg-rose-50 border-l-4 border-rose-600 p-3.5 text-sm">
-            <strong>★ 在職老齢年金（2026年4月改正）：</strong>65歳以降も厚生年金加入で働く場合、「基本月額＋総報酬月額相当額」が<span class="blank">65万円</span>を超えると、<span class="blank">超えた額の1/2</span>が老齢厚生年金から支給停止。※<span class="blank">老齢基礎年金は全額支給</span>！
+          <div class="rounded-xl bg-[#FEF2F2] border-l-4 border-[#DC2626] p-3.5 text-sm">
+            <strong>★ 在職老齢年金（2026年4月改正）：</strong>基本月額＋総報酬月額相当額が<span class="blank">65万円</span>超で<span class="blank">超過額の1/2</span>が老齢厚生年金から支給停止。※<span class="blank">老齢基礎年金は全額支給</span>！
           </div>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -452,28 +464,28 @@
               <tbody>
                 <tr>
                   <td class="font-bold">障害年金</td>
-                  <td>1級（2級の1.25倍：<span class="blank">1,059,125円</span>）<br>2級（満額同額：<span class="blank">847,300円</span>）＋子の加算</td>
-                  <td>1級・2級（報酬比例＋配偶者加給年金）<br>3級（報酬比例、最低保障<span class="blank">635,500円</span>）＋一時金の<span class="blank">障害手当金</span></td>
+                  <td>1級（<span class="blank">1,059,125円</span>）・2級（<span class="blank">847,300円</span>）＋子の加算</td>
+                  <td>1〜3級（3級最低保障<span class="blank">635,500円</span>）・一時金の<span class="blank">障害手当金</span></td>
                 </tr>
                 <tr>
                   <td class="font-bold">遺族年金</td>
                   <td>遺族基礎年金（847,300円＋子の加算）<br>対象：<span class="blank">「子のある配偶者」または「子」のみ</span></td>
-                  <td>遺族厚生年金（報酬比例の<span class="blank">3/4</span>）<br>対象：妻・子・夫（55歳以上、支給60歳〜）・父母・孫・祖父母</td>
+                  <td>遺族厚生年金（報酬比例の<span class="blank">3/4</span>）<br>短期＝<span class="blank">300ヵ月みなし</span> ／ 長期＝25年以上実期間</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>納付要件（障害・遺族共通）</strong>：前々月までに納付済＋免除が<span class="blank">2/3以上</span>、または特例で直近<span class="blank">1年間</span>未納なし（65歳未満）。</li>
-            <li><strong>遺族年金ひっかけ</strong>：<span class="blank">子のない妻は遺族基礎年金なし</span>。<strong>中高齢寡婦加算</strong>は40歳以上65歳未満の子のない妻等に年額<span class="blank">635,500円</span>。<strong>30歳未満の子のない妻</strong>の遺族厚生年金は<span class="blank">5年間の有期給付</span>。短期要件は<span class="blank">300ヵ月みなし</span>、長期要件は実期間。<strong>寡婦年金</strong>（3/4）と<strong>死亡一時金</strong>は<span class="blank">いずれか一方選択</span>。</li>
-            <li><strong>併給調整・離婚分割</strong>：65歳以降は「老齢基礎＋遺族厚生」「障害基礎＋老齢厚生」「障害基礎＋遺族厚生」が併給可。離婚時の年金分割請求期限は離婚日翌日から<span class="blank">5年以内</span>（2026年4月改正）。</li>
+            <li><strong>障害・遺族ひっかけ</strong>：納付要件は<span class="blank">2/3以上</span>または直近<span class="blank">1年</span>未納なし。30歳未満子なし妻の遺族厚生は<span class="blank">5年有期</span>。中高齢寡婦加算（40〜65歳）は<span class="blank">635,500円</span>→経過的寡婦加算。寡婦年金（婚姻10年・1号10年・60〜65歳・3/4）と死亡一時金（3年以上・12〜32万）は<span class="blank">いずれか選択</span>。</li>
+            <li><strong>併給調整・離婚分割・ねんきん定期便</strong>：65歳以降は「老齢基礎＋遺族厚生」「障害基礎＋老齢厚生」「障害基礎＋遺族厚生」の3特例あり（妻の老齢厚生全額＋遺族厚生差額）。離婚時年金分割（合意最大50%・3号合意不要1/2）の請求期限は<span class="blank">5年以内</span>。ねんきん定期便は毎年誕生月、50歳未満は実績額、50歳以上は60歳迄継続見込額、節目の年（<span class="blank">35・45・59歳</span>）は封書で全記録。</li>
           </ul>
         </div>
 
-        <!-- 5. 私的年金と財形貯蓄 -->
+        <!-- 5. 私的年金・財形・財務基礎 / 6. 教育・住宅資金 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 私的年金と財形貯蓄</h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 私的年金・財形貯蓄・財務基礎 ／ 6. 教育資金・住宅取得資金</h3>
+          <p class="text-sm"><strong>企業年金の比較：</strong>確定給付企業年金（DB）は運用責任＝<span class="blank">企業</span>・将来給付確定。確定拠出年金（DC）は運用責任＝<span class="blank">加入者</span>・運用次第で変動。</p>
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -489,71 +501,23 @@
                   <td>国民年金基金・付加年金と合算</td>
                 </tr>
                 <tr>
-                  <td>第2号（企業年金なし）</td>
+                  <td>第2号（企業年金なし）／ 第3号</td>
                   <td><span class="blank">23,000円</span>（276,000円）</td>
                   <td>—</td>
                 </tr>
                 <tr>
-                  <td>第2号（企業型DCのみ加入）</td>
+                  <td>第2号（企業型DCのみ ／ DBあり・公務員）</td>
                   <td><span class="blank">20,000円</span>（240,000円）</td>
-                  <td>事業主掛金と合算で月5.5万円まで</td>
-                </tr>
-                <tr>
-                  <td>第2号（DB等あり・公務員）</td>
-                  <td><span class="blank">20,000円</span>（240,000円）</td>
-                  <td>2024年12月より1.2万→2万円に引上げ済</td>
-                </tr>
-                <tr>
-                  <td>第3号被保険者（専業主婦等）</td>
-                  <td><span class="blank">23,000円</span>（276,000円）</td>
-                  <td>—</td>
+                  <td>企業型DCのみは事業主掛金と合算で月5.5万円迄</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>iDeCo</strong>：掛金全額所得控除・運用益非課税・受取時（一時金＝退職所得控除、年金＝公的年金等控除）。原則<span class="blank">60歳まで引出不可</span>。</li>
-            <li><strong>企業型DCマッチング拠出（2026年4月改正）</strong>：事業主掛金を超えられない制限を<span class="blank">撤廃</span>。<strong>小規模企業共済</strong>：月1,000〜<span class="blank">70,000円</span>。</li>
-          </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
-            <table class="study-table">
-              <thead>
-                <tr>
-                  <th>財形貯蓄の比較</th>
-                  <th>一般財形貯蓄</th>
-                  <th>財形住宅貯蓄 ／ 財形年金貯蓄</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-bold">年齢・積立期間</td>
-                  <td>年齢制限なし ／ 原則3年以上</td>
-                  <td>契約時<span class="blank">55歳未満</span> ／ <span class="blank">5年以上</span></td>
-                </tr>
-                <tr>
-                  <td class="font-bold">利子の非課税</td>
-                  <td>なし（20.315%課税）</td>
-                  <td>住宅＋年金合わせて元利合計<span class="blank">550万円</span>まで非課税（※保険型財形年金は払込<span class="blank">385万円</span>まで）</td>
-                </tr>
-                <tr>
-                  <td class="font-bold">目的外払出し</td>
-                  <td>自由（開始1年経過後）</td>
-                  <td>原則、<span class="blank">5年間遡って</span>利子に20.315%課税</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 6. 教育資金・住宅取得資金 -->
-        <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">6. 教育資金・住宅取得資金</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>国の教育ローン（日本政策金融公庫）</strong>：借りる人は<span class="blank">保護者（親）</span>。子ども1人につき<span class="blank">350万円</span>（海外留学等450万円）、固定金利、最長<span class="blank">18年</span>。</li>
-            <li><strong>JASSO奨学金</strong>：借りる人は<span class="blank">学生本人</span>。給付型、貸与第一種（無利息）、貸与第二種（有利息、上限年<span class="blank">3%</span>）。国の教育ローンと併用可。</li>
-            <li><strong>住宅ローン返済方式</strong>：<strong>元利均等返済</strong>は毎月一定だが総返済額は<span class="blank">多い</span>。<strong>元金均等返済</strong>は当初多いが総返済額は<span class="blank">少ない</span>。繰上げ返済は<span class="blank">期間短縮型</span>の方が利息軽減効果が大きい。</li>
-            <li><strong>フラット35（2026年4月改正）</strong>：全期間固定金利。融資額100万円〜<span class="blank">1億2,000万円</span>、最長<span class="blank">35年</span>（完済時<span class="blank">80歳</span>迄）。床面積は一戸建て<span class="blank">50㎡以上</span>、共同住宅<span class="blank">30㎡以上</span>。保証人・保証料・繰上げ返済手数料不要。団信不加入は金利<span class="blank">▲0.2%</span>。子育てプラスは当初5年間最大年<span class="blank">▲1.0%</span>引下げ。</li>
-            <li><strong>リバースモーゲージ</strong>：自宅担保で生活資金借入、毎月利息のみ支払い、死亡時に自宅売却で元金一括返済する高齢者向け融資。</li>
+            <li><strong>iDeCo・共済</strong>：iDeCoは掛金全額所得控除・運用益非課税・受取時控除、原則<span class="blank">60歳迄引出不可</span>。退職所得控除の重複排除は「他一時金先行＝<span class="blank">5年ルール</span>」「iDeCo先行＝<span class="blank">19年ルール</span>（前年以前19年以内）」。企業型DCマッチング拠出は事業主掛金上限を<span class="blank">撤廃</span>。小規模企業共済（月1,000〜<span class="blank">70,000円</span>・全額所得控除）、経営セーフティ共済（月5,000〜<span class="blank">20万円</span>・上限<span class="blank">800万円</span>・全額損金・<span class="blank">40ヵ月以上</span>で100%返戻）。</li>
+            <li><strong>財形貯蓄3種</strong>：一般財形（課税）、財形住宅・財形年金（<span class="blank">55歳未満</span>・<span class="blank">5年以上</span>・合算元利<span class="blank">550万円</span>非課税※保険型財形年金は払込<span class="blank">385万円</span>・目的外は5年遡及課税）。</li>
+            <li><strong>財務3表と5つの利益</strong>：B/S・P/L・C/F。P/Lの5利益＝①売上総利益 → ②営業利益 → ③経常利益 → ④税引前当期純利益 → ⑤当期純利益。安全性指標＝自己資本比率・流動比率（流動資産÷流動負債）・当座比率。</li>
+            <li><strong>教育資金・住宅ローン</strong>：国の教育ローン（親借入・<span class="blank">350万円</span>/留学450万・固定・最長<span class="blank">18年</span>）vs JASSO奨学金（本人借入・給付/第一種無利息/第二種上限<span class="blank">3%</span>）。住宅ローンは元金均等の方が総返済額<span class="blank">少ない</span>、繰上げ返済は<span class="blank">期間短縮型</span>有利。変動金利の元利均等は<span class="blank">5年ルール</span>・<span class="blank">125%ルール</span>（未払利息リスク）。フラット35（2026年4月改正：<span class="blank">1億2,000万円</span>・戸建<span class="blank">50㎡以上</span>・共同<span class="blank">30㎡以上</span>・保証料/繰上無料・子育てプラス最大▲1.0%・借換可）。リバースモーゲージ（毎月利息のみ・死亡時自宅売却一括返済）、財形住宅融資（残高10倍・上限<span class="blank">4,000万円</span>）。</li>
           </ul>
         </div>
       </div>
@@ -563,42 +527,47 @@
     <!-- 第2章：リスク管理（保険） -->
     <!-- ===================================================================== -->
     <section id="ch2" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4">
-        <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 02</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold">第2章 リスク管理（保険）</h2>
+      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 02</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">第2章 リスク管理（保険）</h2>
+        </div>
+        <div class="chapter-controls flex items-center gap-1.5">
+          <button type="button" data-chapter-hide="ch2" class="px-2.5 py-1 text-xs font-bold rounded bg-white/15 hover:bg-white/25 transition">この章を隠す</button>
+          <button type="button" data-chapter-show="ch2" class="px-2.5 py-1 text-xs font-bold rounded bg-rose-600 hover:bg-rose-500 transition">この章を表示</button>
+        </div>
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
-        <div class="rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 p-4">
+        <div class="rounded-xl bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-[#D97706] p-4">
           <h3 class="text-sm sm:text-base font-extrabold text-amber-900 mb-2">★ 2026年4月1日基準 重要法改正ハイライト</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-            <li><strong>子育て世帯の生命保険料控除の拡充（2026・2027年分所得税）</strong>：<span class="blank">23歳未満の扶養親族</span>がいる場合、新制度の<span class="blank">一般生命保険料控除</span>の所得税上限が4万円 → <span class="blank">6万円</span>に引上げ（年間支払12万円超で一律6万円）。※3区分合計上限は<span class="blank">12万円のまま</span>、住民税は<span class="blank">対象外</span>。</li>
-            <li><strong>火災保険</strong>：水災料率が市区町村ごとの<span class="blank">5区分（1等地〜5等地）</span>に細分化。契約期間上限は最長<span class="blank">5年</span>（地震保険も最長5年）。</li>
+            <li><strong>子育て世帯の生命保険料控除拡充（2026・2027年分所得税）</strong>：<span class="blank">23歳未満の扶養親族</span>がいる場合、新制度の<span class="blank">一般生命保険料控除</span>の所得税上限が4万円 → <span class="blank">6万円</span>に引上げ（3区分合計<span class="blank">12万円</span>据置、住民税は対象外）。</li>
+            <li><strong>火災保険</strong>：水災料率が市区町村ごとの<span class="blank">5区分（1〜5等地）</span>に細分化。契約期間は最長<span class="blank">5年</span>（地震保険も最長5年）。</li>
           </ul>
         </div>
-        <div class="rounded-xl bg-slate-100 border border-slate-300 border-l-4 border-l-slate-500 p-3.5 text-xs sm:text-sm text-slate-700">
-          <strong>【注意：基準外の改正】</strong>特定大規模乗合損保代理店への規制を強化する改正保険業法（2026年6月施行）は基準外です。
+        <div class="rounded-xl bg-[#F3F4F6] border border-slate-300 border-l-4 border-l-[#6B7280] p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>【基準外注意】</strong>特定大規模乗合損保代理店への規制を強化する改正保険業法（2026年6月施行）は基準外です。
         </div>
 
         <!-- 1. 保険制度全般と契約者保護 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. 保険制度全般と契約者保護</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>3大原則</strong>：<span class="blank">大数の法則</span>、<span class="blank">収支相等の原則</span>、<span class="blank">給付・反対給付均等の原則</span>。</li>
-            <li><strong>クーリング・オフ</strong>：申込日または書面受領日の<span class="blank">いずれか遅い日</span>から起算して<span class="blank">8日以内</span>（消印有効）に書面または電磁的記録で通知。</li>
-            <li><strong>ソルベンシー・マージン比率</strong>：通常の予測を超えたリスクへの支払余力指標。<span class="blank">200%以上</span>が健全性の目安。</li>
-            <li><strong>契約者保護機構</strong>（<span class="blank">少額短期保険業者・共済は対象外</span>）：
-              生命保険は破綻時点の<span class="blank">責任準備金等の90%</span>まで（※保険金額ではない！）。損害保険は自賠責・地震保険が<span class="blank">100%</span>、自動車・火災・傷害保険は破綻後<span class="blank">3ヵ月以内100%</span>・3ヵ月超<span class="blank">80%</span>。</li>
+            <li><strong>3大原則・禁止行為</strong>：大数の法則・収支相等の原則・給付反対給付均等の原則。保険業法では乗換契約・特別利益の提供等を禁止。</li>
+            <li><strong>クーリング・オフ</strong>：申込日または書面受領日の<span class="blank">いずれか遅い日</span>から<span class="blank">8日以内</span>（消印有効）。<strong>できない6ケース</strong>：①保険期間<span class="blank">1年以下</span>、②<span class="blank">営業所・代理店</span>申込み、③医師の<span class="blank">診査</span>済、④<span class="blank">法人</span>・事業用、⑤加入義務保険（自賠責等）、⑥自ら申出（通販・ネット等）。</li>
+            <li><strong>ソルベンシー・マージン比率</strong>：支払余力指標、<span class="blank">200%以上</span>が健全性目安。</li>
+            <li><strong>契約者保護機構</strong>（<span class="blank">共済・少額短期保険業者は対象外</span>）：生保＝破綻時点の<span class="blank">責任準備金等の90%</span>（※保険金額ではない）。損保＝自賠責・地震<span class="blank">100%</span>、自動車・火災・傷害は破綻後<span class="blank">3ヵ月以内100%</span>・以後<span class="blank">80%</span>。</li>
           </ul>
-          <div class="rounded-xl bg-rose-50 border-l-4 border-rose-600 p-3.5 text-sm">
-            <strong>クーリング・オフが「できない」6ケース：</strong>①保険期間<span class="blank">1年以下</span>、②保険会社の<span class="blank">営業所・代理店</span>で申込み、③医師の<span class="blank">診査</span>を受けた、④<span class="blank">法人</span>・事業用契約、⑤加入義務保険（<span class="blank">自賠責保険</span>等）、⑥契約者から自ら申出（通販・ネット等）。
-          </div>
         </div>
 
-        <!-- 2. 生命保険の仕組みと契約管理 -->
+        <!-- 2. 生命保険の仕組み・必要保障額・契約管理 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">2. 生命保険の仕組みと契約管理</h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">2. 生命保険の仕組み・必要保障額・契約管理</h3>
+          <div class="rounded-xl border-2 border-slate-300 bg-[#F8FAFC] p-3.5 text-sm font-bold">
+            必要保障額 ＝ 遺族の支出総額（生活費・住居費・教育費・葬儀費等） − <span class="blank">遺族の収入総額（遺族年金・死亡退職金・就労収入・金融資産）</span>
+          </div>
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -627,10 +596,9 @@
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>責任開始期</strong>：①申込み、②告知（診査）、③第1回保険料払込みの<span class="blank">3つすべて完了した日</span>。</li>
-            <li><strong>告知義務違反・自殺免責</strong>：違反を知った時から<span class="blank">1ヵ月</span>経過、または責任開始期から<span class="blank">2年</span>経過で解除不可（因果関係なしは保険金支払）。自殺免責は責任開始期（復活日）から<span class="blank">3年以内</span>。失効後原則<span class="blank">3年以内</span>に復活可（<span class="blank">元の予定利率を維持</span>）。</li>
+            <li><strong>契約管理</strong>：責任開始期＝①申込み・②告知（診査）・③第1回保険料払込みの<span class="blank">3つすべて完了</span>。告知義務違反解除は違反を知ってから<span class="blank">1ヵ月</span>・責任開始から<span class="blank">2年</span>で不可（因果関係なしは支払）。自殺免責は<span class="blank">3年以内</span>。失効後原則<span class="blank">3年以内</span>復活可（元の予定利率維持）。契約者貸付は解約返戻金範囲内で借入。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -680,21 +648,14 @@
           </div>
         </div>
 
-        <!-- 3. 生命保険の商品性・特約 -->
+        <!-- 3. 商品性・特約 / 4. 生命保険と税金 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">3. 生命保険の商品性・特約</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">3. 生命保険の商品性・特約 ／ 4. 生命保険と税金</h3>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>定期・終身・養老</strong>：収入保障保険は<span class="blank">一括受取にすると年金受取より総額が少なくなる</span>。低解約返戻金型終身保険は払込期間中の解約返戻金を通常の<span class="blank">70%</span>程度に抑制。</li>
-            <li><strong>変額保険</strong>：特別勘定で運用。<span class="blank">死亡・高度障害保険金は基本保険金額の最低保証あり</span>。<span class="blank">満期保険金・解約返戻金は最低保証なし</span>。</li>
-            <li><strong>リビング・ニーズ特約</strong>：余命<span class="blank">6ヵ月以内</span>で生前給付。特約保険料<span class="blank">無料</span>・受取時<span class="blank">非課税</span>（使い切れず死亡した残金は<span class="blank">相続税対象</span>）。</li>
+            <li><strong>商品性・特約</strong>：収入保障保険は<span class="blank">一括受取にすると年金受取より総額減</span>。低解約返戻金型終身保険は払込中<span class="blank">70%</span>抑制。変額保険は<span class="blank">死亡・高度障害のみ最低保証あり</span>（満期・解約はなし）。リビング・ニーズ特約（余命<span class="blank">6ヵ月</span>・無料・非課税・残金相続税）、指定代理請求特約（意思表示不能時に代理請求・無料）。</li>
+            <li><strong>個人年金保険料税制適格特約4要件</strong>：①受取人＝契約者または配偶者、②受取人＝被保険者、③払込期間<span class="blank">10年以上</span>、④確定・有期は受取開始<span class="blank">60歳以上</span>・受取期間<span class="blank">10年以上</span>。※傷害特約等は介護医療控除対象外。</li>
           </ul>
-        </div>
-
-        <!-- 4. 生命保険と税金 -->
-        <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 生命保険と税金（控除・受取時の課税）</h3>
-          <p class="text-sm"><strong>個人年金保険料税制適格特約の4要件：</strong>①受取人は契約者または配偶者、②受取人＝被保険者、③払込期間<span class="blank">10年以上</span>（一時払NG）、④確定・有期は受取開始<span class="blank">60歳以上</span>かつ受取期間<span class="blank">10年以上</span>。※変額個人年金や要件外は「一般生命保険料控除」。傷害特約等は介護医療控除の<span class="blank">対象外</span>。</p>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -710,26 +671,18 @@
                 <tr>
                   <td class="font-bold">一般生命</td>
                   <td>上限 <span class="blank">4万円</span></td>
-                  <td>上限 <span class="blank">6万円</span>（12万超で一律6万）</td>
+                  <td>上限 <span class="blank">6万円</span>（12万超一律6万）</td>
                   <td>上限 5万円</td>
                   <td>上限 <span class="blank">2.8万円</span></td>
                   <td>上限 3.5万円</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">介護医療</td>
-                  <td>上限 <span class="blank">4万円</span></td>
-                  <td>上限 4万円（変更なし）</td>
-                  <td>（なし）</td>
-                  <td>上限 <span class="blank">2.8万円</span></td>
-                  <td>（なし）</td>
-                </tr>
-                <tr>
-                  <td class="font-bold">個人年金</td>
-                  <td>上限 <span class="blank">4万円</span></td>
-                  <td>上限 4万円（変更なし）</td>
-                  <td>上限 5万円</td>
-                  <td>上限 <span class="blank">2.8万円</span></td>
-                  <td>上限 3.5万円</td>
+                  <td class="font-bold">介護医療 ／ 個人年金</td>
+                  <td>各上限 <span class="blank">4万円</span></td>
+                  <td>各上限 4万円（変更なし）</td>
+                  <td>なし ／ 5万円</td>
+                  <td>各上限 <span class="blank">2.8万円</span></td>
+                  <td>なし ／ 3.5万円</td>
                 </tr>
                 <tr>
                   <td class="font-bold">合計限度額</td>
@@ -742,7 +695,7 @@
               </tbody>
             </table>
           </div>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -759,7 +712,7 @@
                   <td>夫</td>
                   <td>妻（相続人）</td>
                   <td><span class="blank">相続税</span></td>
-                  <td>非課税枠：<span class="blank">500万円 × 法定相続人の数</span>（※放棄者・相続人以外は不可）</td>
+                  <td>非課税枠：<span class="blank">500万円 × 法定相続人の数</span>（※放棄者・相続人以外不可）</td>
                 </tr>
                 <tr>
                   <td>夫</td>
@@ -773,29 +726,26 @@
                   <td>妻</td>
                   <td>子</td>
                   <td><span class="blank">贈与税</span></td>
-                  <td>基礎控除110万円のみ（最も税負担が重い）</td>
+                  <td>基礎控除110万円のみ</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>満期・解約</strong>：一時払養老保険等で<span class="blank">保険期間5年以下（または5年以内解約）</span>の金融類似商品は<span class="blank">20.315%の源泉分離課税</span>。</li>
-            <li><strong>個人年金</strong>：契約者＝受取人は<span class="blank">雑所得</span>。入院・手術・高度障害・特定疾病・リビングニーズ給付金は原則<span class="blank">非課税</span>。</li>
-          </ul>
+          <p class="text-sm"><strong>満期・解約・個人年金：</strong>一時払養老保険等で<span class="blank">保険期間5年以下（または5年以内解約）</span>の金融類似商品は<span class="blank">20.315%源泉分離課税</span>。個人年金（契約者＝受取人）は<span class="blank">雑所得</span>。入院・手術・高度障害・特定疾病・リビングニーズ給付金は原則<span class="blank">非課税</span>。</p>
         </div>
 
-        <!-- 5. 損害保険・6. 第三分野 -->
+        <!-- 5. 損害保険 / 6. 第三分野 / 7. 法人契約 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 損害保険 ／ 6. 第三分野の保険</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 損害保険 ／ 6. 第三分野 ／ 7. 法人契約の経理処理</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>火災保険・地震保険</strong>：火災保険は地震・噴火・津波は<span class="blank">対象外</span>（失火責任法）。地震保険は単独加入不可、火災保険の<span class="blank">30%〜50%</span>（上限：建物<span class="blank">5,000万円</span>、家財<span class="blank">1,000万円</span>）。店舗専用建物や<span class="blank">1個30万円超の貴金属等</span>・自動車は対象外。損害認定：全損<span class="blank">100%</span>・大半損<span class="blank">60%</span>・小半損<span class="blank">30%</span>・一部損<span class="blank">5%</span>。4割引（重複不可）：免震<span class="blank">50%</span>、耐震等級（3:50%、2:30%、1:10%）、耐震診断10%、建築年（1981.6.1以降）10%。地震保険料控除：所得税上限<span class="blank">5万円</span>・住民税上限<span class="blank">2.5万円</span>。</li>
-            <li><strong>自動車保険</strong>：自賠責は<span class="blank">対人賠償のみ</span>（死亡<span class="blank">3,000万円</span>、傷害<span class="blank">120万円</span>、後遺障害75万〜<span class="blank">4,000万円</span>）。人身傷害保険は過失割合にかかわらず実損額補償。車両保険は地震・噴火・津波は原則対象外（台風・洪水は対象）。</li>
+            <li><strong>損保基本・火災・地震</strong>：実損填補、新価（再調達価額）基準 vs 時価基準、代位求償権。失火責任法（重過失ないもらい火は請求不可）。地震保険は単独加入不可・火災の<span class="blank">30%〜50%</span>（上限：建物<span class="blank">5,000万円</span>・家財<span class="blank">1,000万円</span>）、<span class="blank">1個30万円超の貴金属等</span>対象外、認定4段階（<span class="blank">100/60/30/5%</span>）、4割引重複不可（免震<span class="blank">50%</span>・耐震等級50/30/10%・耐震診断10%・建築年10%）。地震保険料控除：所得税<span class="blank">5万円</span>・住民税<span class="blank">2.5万円</span>上限。</li>
+            <li><strong>自動車保険</strong>：自賠責は<span class="blank">対人のみ</span>（死亡<span class="blank">3,000万円</span>・傷害<span class="blank">120万円</span>・後遺障害75〜<span class="blank">4,000万円</span>、被害者重過失7割以上のみ減額）。ノンフリート等級（1〜20等級、新規<span class="blank">6等級</span>、通常事故<span class="blank">3等級ダウン</span>、盗難・台風・飛来物等<span class="blank">1等級ダウン</span>、人身傷害のみ・弁護士費用特約等<span class="blank">ノーカウント事故</span>）。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
-                  <th>傷害保険の種類</th>
+                  <th>傷害保険4種</th>
                   <th>補償対象者</th>
                   <th>地震・噴火・津波</th>
                   <th>細菌性食中毒</th>
@@ -803,14 +753,8 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="font-bold">普通傷害保険</td>
-                  <td>本人のみ（国内外24時間）</td>
-                  <td>対象外（特約可）</td>
-                  <td>対象外</td>
-                </tr>
-                <tr>
-                  <td class="font-bold">家族傷害保険</td>
-                  <td>本人・配偶者・同居親族・別居の<span class="blank">未婚の子</span></td>
+                  <td class="font-bold">普通傷害 ／ 家族傷害</td>
+                  <td>本人 ／ 本人・配偶者・同居親族・別居<span class="blank">未婚の子</span></td>
                   <td>対象外（特約可）</td>
                   <td>対象外</td>
                 </tr>
@@ -830,51 +774,8 @@
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>賠償責任保険</strong>：個人賠責は自動車事故・業務中・受託物・同居親族は対象外。事業者3大賠責：①<span class="blank">施設所有（管理）者賠責</span>（看板落下・接客ミス）、②<span class="blank">PL保険</span>（商品欠陥・食中毒）、③<span class="blank">受託者賠責</span>（預かり物の紛失・破損）。</li>
-            <li><strong>第三分野</strong>：医療保険は退院後<span class="blank">180日以内</span>の同一疾病再入院は1入院扱い。がん保険は<span class="blank">90日間（3ヵ月）</span>免責期間あり（更新時なし）、入院日数無制限。先進医療は<span class="blank">療養時点</span>で承認のものが対象。所得補償保険の受取金は<span class="blank">非課税</span>。</li>
-          </ul>
-        </div>
-
-        <!-- 7. 法人契約の保険と経理処理 -->
-        <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">7. 法人契約の保険と経理処理</h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
-            <table class="study-table">
-              <thead>
-                <tr>
-                  <th>定期・第三分野（最高解約返戻率）</th>
-                  <th>基本の経理処理（保険期間前半4割相当期間）</th>
-                  <th>資産計上額の取崩し</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-bold"><span class="blank">50%以下</span></td>
-                  <td><span class="blank">全額損金算入</span></td>
-                  <td>—</td>
-                </tr>
-                <tr>
-                  <td class="font-bold"><span class="blank">50%超 〜 70%以下</span></td>
-                  <td><span class="blank">40%資産計上 ／ 60%損金</span>（※年30万円以下は全額損金可）</td>
-                  <td>保険期間75%経過後から均等</td>
-                </tr>
-                <tr>
-                  <td class="font-bold"><span class="blank">70%超 〜 85%以下</span></td>
-                  <td><span class="blank">60%資産計上 ／ 40%損金</span></td>
-                  <td>保険期間75%経過後から均等</td>
-                </tr>
-                <tr>
-                  <td class="font-bold"><span class="blank">85%超</span></td>
-                  <td>最高解約返戻率×70%（一定期間後90%）資産計上、残額損金</td>
-                  <td>最高解約返戻率到達後から均等</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>30万円特例</strong>：最高解約返戻率50%超〜70%以下、または解約返戻金なしの短期払で1人年間保険料<span class="blank">30万円以下</span>は<span class="blank">全額損金</span>。</li>
-            <li><strong>養老保険</strong>：死亡・満期とも法人＝全額資産計上／死亡＝遺族・満期＝役員従業員＝全額損金（給与）／死亡＝遺族・満期＝法人（<span class="blank">ハーフタックスプラン</span>）＝<span class="blank">1/2資産計上・1/2損金（福利厚生費）</span>※原則<span class="blank">全員加入</span>が要件（特定役員のみは給与扱い）。</li>
-            <li><strong>終身・損保</strong>：終身（受取＝法人）は全額資産計上。損保の積立型は積立部分＝資産計上・掛け捨て部分＝損金（代替資産取得時は<span class="blank">圧縮記帳</span>可）。</li>
+            <li><strong>賠責・第三分野</strong>：個人賠責は自動車・業務中・受託物・同居親族対象外。事業者3大賠責＝①施設所有（管理）者・②PL（食中毒等）・③受託者。医療保険は<span class="blank">180日ルール</span>、がん保険は<span class="blank">90日免責</span>・入院無制限、先進医療は<span class="blank">療養時点</span>承認、所得補償保険は<span class="blank">非課税</span>。</li>
+            <li><strong>法人契約</strong>：定期・第三分野の最高解約返戻率4段階（<span class="blank">50%以下</span>全額損金／<span class="blank">50超〜70%</span>40%資産・60%損金／<span class="blank">70超〜85%</span>60%資産・40%損金／<span class="blank">85%超</span>返戻率×70%(後90%)資産）。<strong>30万円特例</strong>（50超〜70%または返戻金なし短期払で年<span class="blank">30万円以下</span>は全額損金）。養老ハーフタックスプラン（死亡遺族・満期法人＝<span class="blank">1/2資産・1/2福利厚生費</span>）は<span class="blank">全員加入</span>要件。終身（受取法人）全額資産計上。損保積立型は積立部分資産・掛け捨て部分損金（代替資産は<span class="blank">圧縮記帳</span>可）。</li>
           </ul>
         </div>
       </div>
@@ -884,28 +785,33 @@
     <!-- 第3章：金融資産運用 -->
     <!-- ===================================================================== -->
     <section id="ch3" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4">
-        <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 03</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold">第3章 金融資産運用</h2>
+      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 03</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">第3章 金融資産運用</h2>
+        </div>
+        <div class="chapter-controls flex items-center gap-1.5">
+          <button type="button" data-chapter-hide="ch3" class="px-2.5 py-1 text-xs font-bold rounded bg-white/15 hover:bg-white/25 transition">この章を隠す</button>
+          <button type="button" data-chapter-show="ch3" class="px-2.5 py-1 text-xs font-bold rounded bg-rose-600 hover:bg-rose-500 transition">この章を表示</button>
+        </div>
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
-        <div class="rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 p-4">
+        <div class="rounded-xl bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-[#D97706] p-4">
           <h3 class="text-sm sm:text-base font-extrabold text-amber-900 mb-2">★ 2026年4月1日基準 重要法改正ハイライト</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-            <li><strong>契約締結前交付書面のデジタル化原則（2025年4月施行）</strong>：書面交付原則から<span class="blank">電磁的方法（情報提供）が原則</span>へ変更。</li>
-            <li><strong>金融サービス提供法</strong>：金融事業者に「顧客等の最善の利益を勘案した誠実公正義務」を法定化。J-FLECの根拠法。</li>
-            <li><strong>東証の取引時間延長</strong>：後場終了時刻が15:00 → <span class="blank">15:30</span>に延長。</li>
+            <li><strong>契約締結前交付書面のデジタル化原則（2025年4月施行）</strong>：書面交付原則から<span class="blank">電磁的方法（情報提供）原則</span>へ変更。</li>
+            <li><strong>金融サービス提供法</strong>：誠実公正義務の法定化、J-FLECの根拠法。東証取引時間は後場<span class="blank">15:30</span>まで延長。</li>
           </ul>
         </div>
-        <div class="rounded-xl bg-slate-100 border border-slate-300 border-l-4 border-l-slate-500 p-3.5 text-xs sm:text-sm text-slate-700">
-          <strong>【注意：基準外の改正】</strong>未成年NISA（こども支援NISA）および暗号資産の申告分離課税化（20.315%）は2027年1月以降予定のため基準外（4/1基準ではNISAは18歳以上、暗号資産は原則雑所得・総合課税）。
+        <div class="rounded-xl bg-[#F3F4F6] border border-slate-300 border-l-4 border-l-[#6B7280] p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>【基準外注意】</strong>未成年NISA（こども支援NISA）および暗号資産の申告分離課税化（20.315%）は2027年1月以降予定のため基準外（4/1基準ではNISA18歳以上、暗号資産は原則雑所得・総合課税）。
         </div>
 
         <!-- 1. マーケット環境 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. マーケット環境（経済指標・金融政策）</h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. マーケット環境（経済指標・インフレ・金融政策・財政政策）</h3>
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -916,47 +822,40 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="font-bold">GDP（国内総生産）</td>
+                  <td class="font-bold">GDP ／ 景気動向指数（CI・DI）</td>
                   <td><span class="blank">内閣府</span></td>
-                  <td>四半期ごと速報。物価変動を除いたのが実質GDP。最大構成項目は<span class="blank">民間最終消費支出</span>。</td>
+                  <td>GDP最大項目＝<span class="blank">民間最終消費支出</span>。CI：先行（東証株価指数）、一致（<span class="blank">有効求人倍率</span>）、遅行（<span class="blank">完全失業率</span>・CPI）。</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">景気動向指数（CI・DI）</td>
-                  <td><span class="blank">内閣府</span></td>
-                  <td>毎月公表、CIが中心。先行（東証株価指数）、一致（<span class="blank">有効求人倍率</span>）、遅行（<span class="blank">完全失業率</span>・CPI）。</td>
-                </tr>
-                <tr>
-                  <td class="font-bold">日銀短観</td>
+                  <td class="font-bold">日銀短観 ／ CGPI ／ マネーストック</td>
                   <td><span class="blank">日本銀行</span></td>
-                  <td>年4回（3・6・9・12月）。業況判断DI（「良い」% − 「悪い」%）。</td>
+                  <td>短観は年4回（業況判断DI）。CGPIはモノのみ。マネーストックは<span class="blank">中央政府・金融機関保有分を含まない</span>。</td>
                 </tr>
                 <tr>
                   <td class="font-bold">消費者物価指数（CPI）</td>
                   <td><span class="blank">総務省</span></td>
-                  <td>生鮮食品除く＝コアCPI、生鮮食品とエネルギー除く＝コアコアCPI。</td>
-                </tr>
-                <tr>
-                  <td class="font-bold">企業物価指数・マネーストック</td>
-                  <td><span class="blank">日本銀行</span></td>
-                  <td>企業物価はモノのみ（サービス除外）。マネーストックは<span class="blank">中央政府・金融機関保有分を含まない</span>。</td>
+                  <td>生鮮除く＝コアCPI、生鮮・エネルギー除く＝コアコアCPI。</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="text-sm"><strong>公開市場操作（日銀が主語）：</strong>不況・金融緩和＝<span class="blank">買いオペ</span>（国債を買う→資金増→金利低下）。好況・金融引締め＝<span class="blank">売りオペ</span>（国債を売る→資金減→金利上昇）。円安は輸出企業プラス・輸入物価上昇・外貨資産円換算上昇。</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>インフレ2種</strong>：需要超過による<span class="blank">ディマンドプル・インフレ</span> vs 原材料高による<span class="blank">コストプッシュ・インフレ</span>。不況下の物価上昇＝<span class="blank">スタグフレーション</span>。</li>
+            <li><strong>金融政策・財政政策</strong>：金融緩和＝<span class="blank">買いオペ</span>（国債買う→資金増→金利低下）、引締め＝<span class="blank">売りオペ</span>。財政政策：累進課税・失業給付による自動安定化＝<span class="blank">ビルト・イン・スタビライザー</span> vs 公共事業・減税等の裁量政策＝<span class="blank">フィスカル・ポリシー</span>。</li>
+          </ul>
         </div>
 
-        <!-- 2. 預貯金・個人向け国債・3. 債券 -->
+        <!-- 2. 預貯金・個人向け国債 / 3. 債券 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">2. 預貯金・個人向け国債 ／ 3. 債券</h3>
-          <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-3.5 text-sm font-bold">
-            単利：元本 × (1 ＋ 年利率 × 年数) ／ 半年複利：元本 × (1 ＋ 年利率 ÷ 2)<sup>2n</sup>
+          <div class="rounded-xl border-2 border-slate-300 bg-[#F8FAFC] p-3.5 text-sm font-bold">
+            単利：元本×(1＋r×n) ／ 1年複利：元本×(1＋r)<sup>n</sup> ／ 半年複利：元本×(1＋r÷2)<sup>2n</sup>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>預貯金・個人向け国債</strong>：大口定期<span class="blank">1,000万円以上</span>、ゆうちょ定額貯金（6ヵ月据置・半年複利・限度額<span class="blank">1,300万円</span>）。個人向け国債（変動10/固定5/固定3）は最低金利保証年<span class="blank">0.05%</span>、1万円から・<span class="blank">個人のみ</span>、発行後<span class="blank">1年経過</span>で中途換金可（直前2回分利子×<span class="blank">0.79685</span>差引）。</li>
-            <li><strong>債券価格と金利</strong>：<span class="blank">市場金利上昇 ⇔ 債券価格下落</span>。残存期間が長い・表面利率が低いほど価格変動幅大。格付けは<span class="blank">BBB（Baa）格以上</span>が投資適格債、BB以下がジャンク債。</li>
+            <li><strong>預貯金・個人向け国債</strong>：大口定期<span class="blank">1,000万円以上</span>、ゆうちょ定額貯金（限度額<span class="blank">1,300万円</span>×2）。個人向け国債（変動10・固定5・固定3）は最低金利<span class="blank">0.05%</span>、1万円から・<span class="blank">個人のみ</span>、発行後<span class="blank">1年経過</span>で中途換金可（直前2回分利子×<span class="blank">0.79685</span>差引）。</li>
+            <li><strong>債券</strong>：<span class="blank">市場金利上昇 ⇔ 債券価格下落</span>。残存長い・クーポン低いほど価格変動大（デュレーション長）。格付けは<span class="blank">BBB（Baa）格以上</span>が投資適格債。CBパリティ価格＝(株価÷転換価額)×100。デュアルカレンシー債（払込・利払＝円、償還＝外貨）、サムライ債（海外発行体・国内・円建て）。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -970,43 +869,41 @@
                   <td>表面利率 ÷ 購入価格 × 100</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">応募者利回り（新規発行→満期）</td>
+                  <td class="font-bold">応募者利回り（新規→満期）</td>
                   <td>{ 表面利率 ＋ (100 − 発行価格) ÷ 償還年限 } ÷ 発行価格 × 100</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">最終利回り（途中購入→満期）</td>
+                  <td class="font-bold">最終利回り（途中→満期）</td>
                   <td>{ 表面利率 ＋ (100 − 購入価格) ÷ 残存年数 } ÷ 購入価格 × 100</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">所有期間利回り（購入→途中売却）</td>
+                  <td class="font-bold">所有期間利回り（購入→売却）</td>
                   <td>{ 表面利率 ＋ (売却価格 − 購入価格) ÷ 所有年数 } ÷ 購入価格 × 100</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="text-sm"><strong>計算例（最終利回り）：</strong>表面利率1.5%、残存5年、購入価格98円 ⇒ {1.5＋(100−98)÷5}÷98×100 ＝ <span class="blank">1.94%</span>。CBパリティ価格＝(株価÷転換価額)×100。</p>
+          <p class="text-sm"><strong>計算例（最終利回り）：</strong>表面利率1.5%、残存5年、購入価格98円 ⇒ {1.5＋(100−98)÷5}÷98×100 ＝ <span class="blank">1.94%</span>。</p>
         </div>
 
-        <!-- 4. 株式・5. 投信・6. 外貨・7. ポートフォリオ -->
+        <!-- 4. 株式 / 5. 投信 / 6. 外貨 / 7. ポートフォリオ -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 株式 ／ 5. 投資信託 ／ 6. 外貨 ／ 7. ポートフォリオ</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 株式 ／ 5. 投資信託 ／ 6. 外貨・FX ／ 7. ポートフォリオ</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>株式市場</strong>：売買単位100株、受渡日は約定日含め<span class="blank">3営業日目（T+2）</span>、権利付最終日は決算日の<span class="blank">2営業日前</span>。注文は価格優先（成行最優先）→時間優先。日経平均＝株価平均型、TOPIX＝時価総額加重型。</li>
-            <li><strong>投資指標</strong>：<span class="blank">PER</span>＝株価÷EPS（低いほど割安）、<span class="blank">PBR</span>＝株価÷BPS（<span class="blank">1倍未満</span>割安）、<span class="blank">ROE</span>＝当期純利益÷自己資本×100（★<span class="blank">PBR＝PER×ROE</span>）、配当利回り＝1株配当÷株価×100、配当性向＝配当総額÷当期純利益×100。</li>
-            <li><strong>信用取引</strong>：委託保証金は約定代金の<span class="blank">30%以上</span>かつ<span class="blank">30万円以上</span>（代用掛目原則80%）。制度信用弁済期限は原則<span class="blank">6ヵ月</span>。</li>
-            <li><strong>投資信託・ETF・J-REIT</strong>：販売・委託（運用指図）・受託（保管・分別管理）。分配落ち後基準価額が個別元本を下回った部分が<span class="blank">元本払戻金（特別分配金・非課税）</span>となり個別元本が下がる。J-REITは利益<span class="blank">90%超</span>分配等で法人税実質免除だが<span class="blank">配当控除対象外</span>。</li>
-            <li><strong>外貨建て商品</strong>：<span class="blank">TTS</span>（銀行が売る＝円→外貨・高い）、<span class="blank">TTB</span>（銀行が買う＝外貨→円・安い）。<strong>外貨預金</strong>は預金保険対象外、為替差益は原則<span class="blank">雑所得（総合課税）</span>（為替予約ありは20.315%源泉分離）。<strong>外貨建てMMF</strong>は譲渡所得（20.315%申告分離）で上場株式等と損益通算可。</li>
-            <li><strong>ポートフォリオ・オプション</strong>：相関係数は<span class="blank">＋1未満</span>で分散効果あり（<span class="blank">−1</span>が最大）。<strong>シャープ・レシオ</strong>＝(ポートフォリオ収益率−無リスク金利)÷標準偏差（<span class="blank">大きいほど優秀</span>）。オプションはコール（買う権利）・プット（売る権利）。</li>
+            <li><strong>株式</strong>：100株単位、受渡日<span class="blank">3営業日目（T+2）</span>、権利付最終日は決算日<span class="blank">2営業日前</span>。価格優先（成行最優先）→時間優先。始値・終値は<span class="blank">板寄せ方式</span>、取引時間中は<span class="blank">ザラバ方式</span>。日経225＝株価平均型、TOPIX＝時価総額加重型。<span class="blank">PER</span>＝株価÷EPS、<span class="blank">PBR</span>＝株価÷BPS（<span class="blank">1倍未満</span>割安）、<span class="blank">ROE</span>＝純利益÷自己資本×100（★<span class="blank">PBR＝PER×ROE</span>）。信用取引は委託保証金<span class="blank">30%以上かつ30万円以上</span>（代用掛目80%・制度信用6ヵ月・逆日歩）。</li>
+            <li><strong>投資信託・ETF・J-REIT</strong>：販売・委託（指図）・受託（保管・分別管理）。分配落ち後基準価額が個別元本を下回った部分が<span class="blank">元本払戻金（特別分配金・非課税）</span>となり個別元本が下がる。J-REITは利益<span class="blank">90%超</span>分配で法人税実質免除だが<span class="blank">配当控除対象外</span>。</li>
+            <li><strong>外貨・FX</strong>：<span class="blank">TTS</span>（円→外貨・高い）、<span class="blank">TTB</span>（外貨→円・安い）。外貨預金の為替差益は原則<span class="blank">雑所得（総合課税）</span>（為替予約ありは20.315%源泉分離）。外貨建てMMFは譲渡所得（20.315%申告分離・上場株と損益通算可）。FXはレバレッジ最大<span class="blank">25倍</span>、<span class="blank">20.315%申告分離課税</span>（3年繰越可）。</li>
+            <li><strong>ポートフォリオ・デリバティブ</strong>：相関係数は<span class="blank">＋1未満</span>で分散効果（<span class="blank">−1</span>最大）。<strong>シャープ・レシオ</strong>＝(収益率−無リスク金利)÷標準偏差（<span class="blank">大きいほど優秀</span>）。オプションはコール（買う権利）・プット（売る権利）。</li>
           </ul>
         </div>
 
-        <!-- 8. 税金と新NISA・9. 法律・セーフティネット -->
+        <!-- 8. 税金・新NISA / 9. 法律・セーフティネット -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">8. 金融商品の税金と新NISA ／ 9. 法律・セーフティネット</h3>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>損益通算・繰越控除</strong>：上場株式等グループ内で譲渡損失と配当・利子を損益通算可＋確定申告で<span class="blank">3年間繰越控除</span>。一般株式等（非上場株等）との通算不可。<span class="blank">NISA口座内の譲渡損失は損益通算・繰越不可</span>。所得税と住民税の課税方式は一致必須。</li>
+            <li><strong>金融課税</strong>：配当課税は所得税・住民税一致必須。上場株式等グループ内で譲渡損失と配当・利子を通算＋確定申告で<span class="blank">3年間繰越控除</span>。一般株式等とは通算不可。<span class="blank">NISA口座内の損失は通算・繰越不可</span>。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -1017,18 +914,18 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="font-bold">対象者・年間投資枠</td>
+                  <td class="font-bold">対象者・年間枠</td>
                   <td><span class="blank">18歳以上</span> ／ 年<span class="blank">120万円</span></td>
-                  <td>18歳以上 ／ 年<span class="blank">240万円</span>（併用で年<span class="blank">360万円</span>）</td>
+                  <td>18歳以上 ／ 年<span class="blank">240万円</span>（併用年<span class="blank">360万円</span>）</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">生涯非課税保有限度額</td>
-                  <td colspan="2">2枠合計<span class="blank">1,800万円</span>（うち成長投資枠は<span class="blank">1,200万円</span>迄・つみたて単独1,800万円可）／ <span class="blank">無期限・恒久化</span><br>★簿価残高方式：売却した商品の<span class="blank">簿価枠が翌年復活</span>。配当非課税は<span class="blank">株式数比例配分方式</span>必須。</td>
+                  <td class="font-bold">生涯非課税限度額</td>
+                  <td colspan="2">2枠合計<span class="blank">1,800万円</span>（成長枠上限<span class="blank">1,200万円</span>・つみたて単独1,800万円可）／ <span class="blank">無期限・恒久化</span><br>★簿価残高方式：売却した商品の<span class="blank">簿価枠が翌年復活</span>。配当非課税は<span class="blank">株式数比例配分方式</span>必須。</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="text-sm"><strong>セーフティネット：</strong><strong>預金保険制度</strong>は決済用預金全額保護、一般預金は1金融機関1預金者あたり<span class="blank">元本1,000万円＋破綻日までの利息</span>（外貨預金・CD・投信・外銀在日支店は対象外）。<strong>日本投資者保護基金</strong>は分別管理違反等の万が一に1顧客<span class="blank">1,000万円</span>上限補償。</p>
+          <p class="text-sm"><strong>セーフティネット：</strong>預金保険制度＝決済用預金全額保護、一般預金は1金融機関1預金者あたり<span class="blank">元本1,000万円＋利息</span>（外貨預金・CD・投信・外銀在日支店は対象外）。日本投資者保護基金＝分別管理違反等の万が一に1顧客<span class="blank">1,000万円</span>上限補償。</p>
         </div>
       </div>
     </section>
@@ -1037,54 +934,58 @@
     <!-- 第4章：タックスプランニング（税金） -->
     <!-- ===================================================================== -->
     <section id="ch4" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4">
-        <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 04</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold">第4章 タックスプランニング（税金）</h2>
+      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 04</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">第4章 タックスプランニング（税金）</h2>
+        </div>
+        <div class="chapter-controls flex items-center gap-1.5">
+          <button type="button" data-chapter-hide="ch4" class="px-2.5 py-1 text-xs font-bold rounded bg-white/15 hover:bg-white/25 transition">この章を隠す</button>
+          <button type="button" data-chapter-show="ch4" class="px-2.5 py-1 text-xs font-bold rounded bg-rose-600 hover:bg-rose-500 transition">この章を表示</button>
+        </div>
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
-        <div class="rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 p-4">
+        <div class="rounded-xl bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-[#D97706] p-4">
           <h3 class="text-sm sm:text-base font-extrabold text-amber-900 mb-2">★ 2026年4月1日基準 重要法改正ハイライト</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-            <li><strong>「年収の壁」第1弾改正（2025年12月1日施行）</strong>：基礎控除本則48万→<span class="blank">58万円</span>（低所得層は特例加算で最大<span class="blank">95万円</span>）、給与所得控除最低保障55万→<span class="blank">65万円</span>、扶養親族等所得要件48万→<span class="blank">58万円以下</span>、<span class="blank">特定親族特別控除</span>（19〜22歳・所得58万超〜123万円以下、満額<span class="blank">63万円</span>）創設。</li>
-            <li><strong>住宅ローン控除の5年延長＆中古住宅拡充（2026年4月施行）</strong>：2030年末入居迄延長。省エネ中古住宅も控除期間<span class="blank">13年</span>、子育て世帯上乗せ・床面積<span class="blank">40㎡緩和</span>を中古へ拡大。</li>
-            <li><strong>中小企業者等の少額減価償却資産特例（2026年4月施行）</strong>：取得価額上限30万円未満→<span class="blank">40万円未満</span>（年300万円上限据置、対象従業員500人→<span class="blank">400人以下</span>）。</li>
+            <li><strong>「年収の壁」第1弾改正（2025年12月施行）</strong>：基礎控除本則48万→<span class="blank">58万円</span>（最大<span class="blank">95万円</span>）、給与所得控除最低保障55万→<span class="blank">65万円</span>、扶養要件<span class="blank">58万円以下</span>、<span class="blank">特定親族特別控除</span>（19〜22歳・所得58万超〜123万円以下・満額<span class="blank">63万円</span>）創設。</li>
+            <li><strong>住宅ローン控除5年延長＆中古拡充（2026年4月施行）</strong>：2030年末迄延長。省エネ中古住宅も<span class="blank">13年</span>、子育て上乗せ・<span class="blank">40㎡緩和</span>を中古へ拡大。</li>
+            <li><strong>中小企業者等の少額減価償却資産特例（2026年4月施行）</strong>：取得価額上限30万円未満→<span class="blank">40万円未満</span>（年300万上限・従業員<span class="blank">400人以下</span>）。</li>
           </ul>
         </div>
-        <div class="rounded-xl bg-slate-100 border border-slate-300 border-l-4 border-l-slate-500 p-3.5 text-xs sm:text-sm text-slate-700">
-          <strong>【参考：2026年12月1日施行の第2弾改正】</strong>基礎控除本則62万円（最大104万円）、給与所得控除最低保障74万円（178万円の壁）、扶養要件62万円以下は2026年12月1日施行です。下記では4/1基準と並記しています。
+        <div class="rounded-xl bg-[#F3F4F6] border border-slate-300 border-l-4 border-l-[#6B7280] p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>【参考：2026年12月1日施行（令和8年分適用）の第2弾改正】</strong>基礎控除本則62万円（最大104万円）、給与所得控除最低保障74万円（178万円の壁）、扶養要件62万円以下は2026年12月1日施行です。下記では並記しています。
         </div>
 
-        <!-- 1. 所得税基本・2. 10種類の所得・3. 損益通算 -->
+        <!-- 1. 所得税基本 / 2. 10種類の所得 / 3. 損益通算 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. 所得税基本 ／ 2. 10種類の所得 ／ 3. 損益通算</h3>
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>基本</strong>：暦年課税（1/1〜12/31）。超過累進税率（<span class="blank">5%〜45%の7段階</span>）＋復興特別所得税2.1%。住民税は一律<span class="blank">10%</span>＋均等割。</li>
-            <li><strong>非課税 vs 課税ひっかけ</strong>：非課税＝通勤手当（月15万迄）・宝くじ・生活用動産譲渡益・遺族/障害年金・失業手当。課税＝競馬払戻金（一時所得）・<span class="blank">1個30万円超の貴金属等</span>（譲渡所得）・老齢年金（雑所得）・ふるさと納税返礼品（一時所得）。</li>
-            <li><strong>重要所得</strong>：不動産の事業的規模＝<span class="blank">5棟10室基準</span>。給与所得控除上限<span class="blank">195万円</span>（最低<span class="blank">65万円</span>※12/1後74万）。一時所得＝(収入−支出−50万円)⇒総所得算入時<span class="blank">1/2</span>。総合譲渡の特別控除50万円は<span class="blank">短期から優先控除</span>。</li>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>基本・非課税</strong>：超過累進7段階（<span class="blank">5%〜45%</span>）＋復興2.1%、個人住民税一律<span class="blank">10%</span>＋均等割。非課税＝通勤手当（月15万迄）・宝くじ・生活用動産譲渡益・遺族/障害年金・失業手当。課税＝競馬払戻金・<span class="blank">1個30万円超の貴金属等</span>・老齢年金・ふるさと納税返礼品。</li>
+            <li><strong>重要所得</strong>：不動産事業的規模＝<span class="blank">5棟10室基準</span>。建物・附属設備・構築物は<span class="blank">定額法のみ</span>。給与所得控除上限<span class="blank">195万円</span>（最低65万※12/1後74万）。総合譲渡50万控除は<span class="blank">短期優先</span>。一時所得は総所得算入時<span class="blank">1/2</span>。</li>
           </ul>
-          <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-3.5 text-sm">
-            <strong>★ 退職所得の計算ステップ（勤続年数の1年未満は<span class="blank">切り上げ</span>）：</strong><br>
-            勤続20年以下：<span class="blank">40万円 × 勤続年数</span>（最低80万円） ／ 勤続20年超：<span class="blank">800万円 ＋ 70万円 × (勤続年数 − 20)</span><br>
-            ※1/2課税の例外：特定役員（5年以下）は<span class="blank">1/2なし</span>、一般従業員の短期退職（5年以下）は控除後<span class="blank">300万円超</span>部分1/2なし。
+          <div class="rounded-xl border-2 border-slate-300 bg-[#F8FAFC] p-3.5 text-sm">
+            <strong>★ 退職所得計算ステップ（勤続年数の1年未満は<span class="blank">切り上げ</span>）：</strong><br>
+            20年以下：<span class="blank">40万円×勤続年数</span>（最低80万） ／ 20年超：<span class="blank">800万円＋70万円×(年数−20)</span><br>
+            ※例外：特定役員（5年以下）は<span class="blank">1/2なし</span>、一般短期退職（5年以下）は控除後<span class="blank">300万円超</span>部分1/2なし。
           </div>
-          <div class="rounded-xl bg-rose-50 border-l-4 border-rose-600 p-3.5 text-sm">
-            <strong>損益通算できる4所得：</strong><span class="blank">「不・事・山・譲（富士山上）」</span>。<br>
-            <strong>損益通算不可の赤字5選：</strong>①一時・雑・配当の赤字、②不動産所得のうち<span class="blank">土地取得借入金利子</span>部分（建物利子はOK）、③生活に通常必要でない資産（別荘・ゴルフ会員権等）の譲渡損、④株式譲渡損、⑤土地建物譲渡損（原則不可）。
+          <div class="rounded-xl bg-[#FEF2F2] border-l-4 border-[#DC2626] p-3.5 text-sm">
+            <strong>損益通算：</strong><span class="blank">「不・事・山・譲」</span>のみ。<strong>できない赤字5選</strong>：①一時・雑・配当、②不動産の<span class="blank">土地取得借入金利子</span>、③生活に通常必要でない資産（ゴルフ会員権等）、④株式譲渡損、⑤土地建物譲渡損（原則）。
           </div>
         </div>
 
         <!-- 4. 所得控除 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 所得控除（物的7種・人的9種）</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 所得控除（全16種類）</h3>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>物的控除</strong>：雑損控除（<span class="blank">詐欺・恐喝は対象外</span>、3年繰越可）、医療費控除（10万円/総所得5%超・上限<span class="blank">200万円</span>）、セルフメディケーション税制（<span class="blank">12,000円超</span>・上限<span class="blank">88,000円</span>・通常医療費控除と併用不可）、社会保険料控除（家族分も可）、小規模企業共済等掛金控除（本人のみ）、寄附金控除（2,000円超・ふるさと納税ワンストップ特例は<span class="blank">5自治体以内</span>、確定申告すると無効）。</li>
+            <li><strong>物的控除7種</strong>：雑損控除（<span class="blank">詐欺・恐喝対象外</span>・3年繰越）、医療費控除（10万/5%超・上限<span class="blank">200万円</span>）、セルフメディケーション（<span class="blank">12,000円超</span>・上限<span class="blank">88,000円</span>・医療費控除と併用不可）、社会保険料（家族分可）、小規模企業共済等（本人のみ）、生命/地震保険料、寄附金（2,000円超・ワンストップ特例<span class="blank">5自治体以内</span>・確定申告で無効）。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
-                  <th>基礎控除（本人の合計所得金額）</th>
+                  <th>基礎控除（合計所得金額）</th>
                   <th>2026年4月1日基準</th>
                   <th>【参考】2026年12月1日施行</th>
                   <th>住民税</th>
@@ -1104,35 +1005,36 @@
                   <td>43万円</td>
                 </tr>
                 <tr>
-                  <td>655万円超〜2,350万円以下</td>
+                  <td>655万超〜2,350万円以下</td>
                   <td><span class="blank">58万円</span>（本則）</td>
                   <td>62万円（本則）</td>
                   <td>43万円</td>
                 </tr>
                 <tr>
-                  <td>2,350万円超〜2,500万円以下 ／ 2,500万円超</td>
-                  <td>48万→32万→16万 ／ <span class="blank">0円</span></td>
-                  <td>48万→32万→16万 ／ 0円</td>
+                  <td>2,350万超〜2,500万 ／ 2,500万円超</td>
+                  <td>48→32→16万 ／ <span class="blank">0円</span></td>
+                  <td>48→32→16万 ／ 0円</td>
                   <td>43→29→15万 ／ 0円</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>配偶者控除・配偶者特別控除</strong>：本人所得<span class="blank">1,000万円以下</span>必須。配偶者控除は配偶者所得<span class="blank">58万円以下</span>（12/1後62万）、一般38万・老人48万。配偶者特別控除は58万超〜<span class="blank">133万円以下</span>（<span class="blank">95万円以下</span>で満額38万）。</li>
-            <li><strong>扶養控除・特定親族特別控除</strong>：扶養控除（16歳以上・所得58万円以下）は一般38万、特定（19〜22歳）<span class="blank">63万円</span>、老人48万（同居老親58万）。<strong>特定親族特別控除</strong>は19〜22歳で所得<span class="blank">58万超〜123万円以下</span>（<span class="blank">85万円以下</span>で満額<span class="blank">63万円</span>）。</li>
-            <li><strong>その他人的控除</strong>：障害者（一般27万・特別40万・同居特別75万、<span class="blank">16歳未満も可</span>）、ひとり親（<span class="blank">35万円</span>・性別婚姻歴不問・本人所得500万以下）、寡婦（27万円・女性のみ）、勤労学生（27万円・所得<span class="blank">85万円以下</span>※12/1後89万）。</li>
+            <li><strong>人的控除</strong>：配偶者・配偶者特別は本人所得<span class="blank">1,000万円以下</span>。配偶者控除（所得58万以下・38万/老人48万）、配偶者特別（58万超〜<span class="blank">133万円以下</span>・95万以下満額38万）。扶養（16歳以上・一般38万・特定<span class="blank">63万円</span>・老人48/58万）。<strong>特定親族特別控除</strong>（19〜22歳・所得<span class="blank">58万超〜123万円以下</span>・85万以下満額<span class="blank">63万円</span>）。障害者（27/40/75万・<span class="blank">16歳未満可</span>）、ひとり親（<span class="blank">35万円</span>・性別不問・所得500万以下）、寡婦（27万・女性のみ）、勤労学生（27万・所得85万以下※12/1後89万）。</li>
           </ul>
+          <div class="rounded-xl bg-[#FEF2F2] border-l-4 border-[#DC2626] p-3.5 text-sm">
+            <strong>★ 年末調整でできない控除（確定申告必須）：</strong><span class="blank">雑損控除</span>、<span class="blank">医療費控除</span>（セルフメディケーション含む）、<span class="blank">寄附金控除</span>（ワンストップ除く）、<span class="blank">住宅ローン控除1年目</span>、<span class="blank">配当控除</span>。
+          </div>
         </div>
 
-        <!-- 5. 税額控除・6. 法人税・7. 消費税 -->
+        <!-- 5. 税額控除・申告 / 6. 法人税 / 7. 消費税 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 住宅ローン控除・青色申告 ／ 6. 法人税 ／ 7. 消費税</h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 税額控除・青色申告 ／ 6. 法人税 ／ 7. 消費税</h3>
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
-                  <th>住宅ローン控除（2026・27年入居：年末残高×0.7%）</th>
+                  <th>住宅ローン控除（2026・27年入居：0.7%）</th>
                   <th>新築住宅（限度額／期間）</th>
                   <th>既存（中古）住宅（2026年〜拡充）</th>
                 </tr>
@@ -1140,32 +1042,31 @@
               <tbody>
                 <tr>
                   <td class="font-bold">長期優良・低炭素住宅</td>
-                  <td><span class="blank">4,500万円</span>（子育て等5,000万）／ <span class="blank">13年</span></td>
-                  <td><span class="blank">3,500万円</span>（子育て等4,500万）／ <span class="blank">13年</span></td>
+                  <td><span class="blank">4,500万円</span>（子育て5,000万）／ <span class="blank">13年</span></td>
+                  <td><span class="blank">3,500万円</span>（子育て4,500万）／ <span class="blank">13年</span></td>
                 </tr>
                 <tr>
                   <td class="font-bold">ZEH水準省エネ住宅</td>
-                  <td><span class="blank">3,500万円</span>（子育て等4,500万）／ <span class="blank">13年</span></td>
-                  <td><span class="blank">3,500万円</span>（子育て等4,500万）／ <span class="blank">13年</span></td>
+                  <td><span class="blank">3,500万円</span>（子育て4,500万）／ <span class="blank">13年</span></td>
+                  <td><span class="blank">3,500万円</span>（子育て4,500万）／ <span class="blank">13年</span></td>
                 </tr>
                 <tr>
                   <td class="font-bold">省エネ基準適合住宅</td>
-                  <td><span class="blank">2,000万円</span>（子育て等3,000万）／ <span class="blank">13年</span></td>
-                  <td><span class="blank">2,000万円</span>（子育て等3,000万）／ <span class="blank">13年</span></td>
+                  <td><span class="blank">2,000万円</span>（子育て3,000万）／ <span class="blank">13年</span></td>
+                  <td><span class="blank">2,000万円</span>（子育て3,000万）／ <span class="blank">13年</span></td>
                 </tr>
                 <tr>
                   <td class="font-bold">その他の住宅</td>
                   <td>原則対象外</td>
-                  <td>2,000万円（上乗せなし）／ 10年</td>
+                  <td>2,000万円 ／ 10年</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>住宅ローン控除要件</strong>：所得<span class="blank">2,000万円以下</span>（40〜50㎡未満は<span class="blank">1,000万円以下</span>）、床面積原則<span class="blank">40㎡以上</span>（子育て上乗せ等は50㎡以上）、返済<span class="blank">10年以上</span>、6ヵ月以内入居、中古は1982年以降建築。居住用3,000万円特別控除と併用不可。</li>
-            <li><strong>確定申告・青色申告</strong>：確定申告は翌年2/16〜3/15、還付申告5年、準確定申告は<span class="blank">4ヵ月以内</span>。青色申告は「不・事・山」対象、特別控除（複式＋e-Tax<span class="blank">65万円</span>・紙55万・簡易10万）、専従者給与、純損失<span class="blank">3年繰越</span>。</li>
-            <li><strong>法人税</strong>：普通法人23.2%、中小法人（資本金1億円以下）年800万円以下<span class="blank">15%</span>。申告は事業年度終了翌日から<span class="blank">2ヵ月以内</span>。青色欠損金<span class="blank">10年</span>繰越。役員給与は定期同額（期首3ヵ月以内改定）・事前確定届出・業績連動のみ損金。交際費は社外飲食<span class="blank">1人1万円以下</span>除外、中小法人は年<span class="blank">800万円</span>or接待飲食費50%。少額減価償却資産は10万未満一括・10〜20万未満3年均等・中小特例<span class="blank">40万円未満</span>（年300万上限・従業員<span class="blank">400人以下</span>）。<span class="blank">法人事業税は損金OK、法人税・法人住民税は損金NG</span>。</li>
-            <li><strong>消費税</strong>：標準10%、軽減8%。個人申告期限は翌年<span class="blank">3月31日</span>。課税事業者：基準期間<span class="blank">1,000万円超</span>、特定期間売上・給与とも1,000万円超、資本金1,000万円以上新設法人、インボイス登録事業者。簡易課税は基準売上<span class="blank">5,000万円以下</span>（みなし仕入率：卸90・小売80・製造70・飲食60・サービス50・不動産40%）。インボイス<span class="blank">2割特例</span>・免税仕入<span class="blank">80%控除</span>（〜2026年9月末）、少額特例（税込<span class="blank">1万円未満</span>）。</li>
+            <li><strong>申告・青色申告</strong>：確定申告2/16〜3/15、還付5年、準確定<span class="blank">4ヵ月以内</span>、更正の請求（払い過ぎ）<span class="blank">5年以内</span>。青色申告は「不・事・山」、3/15迄申請（開業2ヵ月以内）、特別控除（複式＋e-Tax<span class="blank">65万円</span>・紙55万・簡易10万）、専従者給与、純損失<span class="blank">3年繰越</span>・繰戻還付。</li>
+            <li><strong>法人税</strong>：普通23.2%、中小（資本金1億円以下）800万以下<span class="blank">15%</span>、申告<span class="blank">2ヵ月以内</span>、青色欠損金<span class="blank">10年</span>繰越。法人住民税均等割は<span class="blank">赤字でも課税</span>。<strong>損金5大テーマ</strong>：①役員給与3パターン、②交際費（社外飲食<span class="blank">1人1万円以下</span>除外、中小<span class="blank">800万円</span>or50%、大50%、100億超0）、③少額減価償却資産（10万未満・10〜20万未満3年均等・中小特例<span class="blank">40万円未満</span>/年300万/従業員<span class="blank">400人以下</span>）、④租税公課（<span class="blank">法人事業税OK、法人税・住民税NG</span>）、⑤寄附金（国・自治体・指定は全額損金）。</li>
+            <li><strong>消費税</strong>：標準10%・軽減8%、個人申告<span class="blank">3月31日</span>。課税事業者：基準期間<span class="blank">1,000万円超</span>、特定期間売上・給与とも1,000万超、資本金1,000万以上新設法人、インボイス登録事業者。簡易課税（基準売上<span class="blank">5,000万円以下</span>、第1〜6種90〜40%）。インボイス<span class="blank">2割特例</span>・免税仕入<span class="blank">80%控除</span>（〜2026/9月末）、少額特例（税込<span class="blank">1万円未満</span>）。</li>
           </ul>
         </div>
       </div>
@@ -1175,122 +1076,90 @@
     <!-- 第5章：不動産 -->
     <!-- ===================================================================== -->
     <section id="ch5" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4">
-        <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 05</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold">第5章 不動産</h2>
+      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 05</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">第5章 不動産</h2>
+        </div>
+        <div class="chapter-controls flex items-center gap-1.5">
+          <button type="button" data-chapter-hide="ch5" class="px-2.5 py-1 text-xs font-bold rounded bg-white/15 hover:bg-white/25 transition">この章を隠す</button>
+          <button type="button" data-chapter-show="ch5" class="px-2.5 py-1 text-xs font-bold rounded bg-rose-600 hover:bg-rose-500 transition">この章を表示</button>
+        </div>
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
-        <div class="rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 p-4">
+        <div class="rounded-xl bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-[#D97706] p-4">
           <h3 class="text-sm sm:text-base font-extrabold text-amber-900 mb-2">★ 2026年4月1日基準 重要法改正ハイライト</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-            <li><strong>住所・氏名変更登記の義務化（2026年4月1日施行）</strong>：変更日から<span class="blank">2年以内</span>に義務化（過料<span class="blank">5万円以下</span>）。相続登記義務化（<span class="blank">3年以内・10万円以下</span>）との対比が超頻出。</li>
-            <li><strong>区分所有法の大改正（2026年4月1日施行）</strong>：普通決議・特別決議（3/4）の母数が「<span class="blank">総会出席者</span>」に変更（特別決議は過半数出席の定足数あり）。建替え決議は原則<span class="blank">4/5以上</span>（全員ベース）だが、耐震性不足等<span class="blank">5つの客観的事由</span>があれば<span class="blank">3/4以上</span>に緩和。</li>
-            <li><strong>不動産取得税・固定資産税の床面積緩和（2026年4月1日施行）</strong>：不動産取得税（1,200万円控除）と新築固定資産税1/2減額の床面積要件が「<span class="blank">40㎡以上240㎡以下</span>」に変更。</li>
-            <li><strong>空家仲介手数料特例</strong>：物件価格<span class="blank">800万円以下</span>について事前合意で売主・買主双方から上限<span class="blank">30万円＋消費税</span>を受領可。</li>
+            <li><strong>住所・氏名変更登記の義務化（2026年4月1日施行）</strong>：変更日から<span class="blank">2年以内</span>（過料<span class="blank">5万円以下</span>・スマート変更登記）。相続登記義務化（<span class="blank">3年以内・10万円以下</span>）との対比が超頻出。</li>
+            <li><strong>区分所有法大改正（2026年4月1日施行）</strong>：普通・特別決議の母数が<span class="blank">総会出席者</span>に変更（特別決議は過半数出席の定足数あり）。建替え決議は原則<span class="blank">4/5以上</span>（全員ベース）、5つの客観的事由があれば<span class="blank">3/4以上</span>に緩和、所在不明者除外可。</li>
+            <li><strong>不動産取得税・固定資産税の床面積緩和</strong>：軽減要件が「<span class="blank">40㎡以上240㎡以下</span>」に変更。空家仲介手数料特例は<span class="blank">800万円以下</span>で上限<span class="blank">30万円＋税</span>。</li>
           </ul>
         </div>
 
-        <!-- 1. 不動産の基礎・2. 不動産取引 -->
+        <!-- 1. 基礎知識 / 2. 取引・宅建業法 / 3. 借地借家法 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. 不動産の基礎知識 ／ 2. 不動産取引と宅建業法</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. 基礎知識 ／ 2. 不動産取引と宅建業法 ／ 3. 借地借家法</h3>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>登記記録</strong>：表題部（<span class="blank">1ヵ月以内</span>申請義務）、権利部甲区（所有権）、権利部乙区（抵当権等）。登記は<span class="blank">対抗力あり・公信力なし</span>。</li>
-            <li><strong>一物四価</strong>：公示価格（国交省・1/1・100%）、基準地標準価格（都道府県知事・7/1・100%）、路線価（国税庁・1/1・<span class="blank">約80%</span>）、固定資産税評価額（市町村長・1/1・3年毎・<span class="blank">約70%</span>）。</li>
+            <li><strong>登記・一物四価・鑑定</strong>：表題部（<span class="blank">1ヵ月以内</span>義務）、甲区（所有権）、乙区（抵当権等）。<span class="blank">対抗力あり・公信力なし</span>（仮登記は順位保全効力）。公示価格（国交省・1/1・100%）、基準地標準価格（都道府県知事・7/1・100%）、路線価（国税庁・1/1・<span class="blank">約80%</span>）、固定資産税評価額（市町村長・3年毎・<span class="blank">約70%</span>）。鑑定3手法＝原価法・取引事例比較法・収益還元法。</li>
+            <li><strong>売買・共有・宅建業法</strong>：媒介契約3種（専任＝自己発見可・2週1回・<span class="blank">7営業日</span>、専属専任＝自己発見不可・1週1回・<span class="blank">5営業日</span>、有効最長<span class="blank">3ヵ月</span>）。宅建業者売主の手付上限<span class="blank">20%</span>、契約不適合責任は引渡し<span class="blank">2年以上</span>。宅建業法クーリングオフは事務所等以外・<span class="blank">8日以内</span>（引渡し＆全額支払済不可）。仲介手数料（400万超）＝<span class="blank">売買代金(税抜)×3%＋6万円</span>＋税。共有：保存＝単独、管理＝<span class="blank">持分価格の過半数</span>、変更＝<span class="blank">全員同意</span>。</li>
+            <li><strong>借地借家法</strong>：使用貸借・青空駐車場は<span class="blank">適用除外</span>。普通借地（当初<span class="blank">30年以上</span>）、一般定期借地（<span class="blank">50年以上</span>・書面）、事業用定期借地（<span class="blank">10年以上50年未満</span>・<span class="blank">必ず公正証書</span>・居住用不可）。定期借家は書面＋事前説明、床<span class="blank">200㎡未満</span>居住用はやむを得ない事情で<span class="blank">1ヵ月前</span>中途解約可。対抗力：借地＝<span class="blank">建物登記</span>、借家＝<span class="blank">引渡し</span>。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
-            <table class="study-table">
-              <thead>
-                <tr>
-                  <th>媒介契約の比較</th>
-                  <th>他社依頼</th>
-                  <th>自己発見取引</th>
-                  <th>有効期間</th>
-                  <th>業務報告</th>
-                  <th>レインズ登録</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-bold">一般媒介</td>
-                  <td>できる</td>
-                  <td>できる</td>
-                  <td>制限なし</td>
-                  <td>なし</td>
-                  <td>なし</td>
-                </tr>
-                <tr>
-                  <td class="font-bold">専任媒介</td>
-                  <td>できない</td>
-                  <td><span class="blank">できる</span></td>
-                  <td>最長<span class="blank">3ヵ月</span></td>
-                  <td><span class="blank">2週間に1回以上</span></td>
-                  <td><span class="blank">7営業日以内</span></td>
-                </tr>
-                <tr>
-                  <td class="font-bold">専属専任媒介</td>
-                  <td>できない</td>
-                  <td><span class="blank">できない</span></td>
-                  <td>最長<span class="blank">3ヵ月</span></td>
-                  <td><span class="blank">1週間に1回以上</span></td>
-                  <td><span class="blank">5営業日以内</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-sm"><strong>売買取引：</strong>宅建業者売主の手付上限は代金の<span class="blank">20%</span>、契約不適合責任は「引渡しから<span class="blank">2年以上</span>」特約以外は買主不利無効。仲介手数料（400万円超）＝<span class="blank">売買代金(税抜)×3%＋6万円</span>（＋消費税）。</p>
         </div>
 
-        <!-- 3. 借地借家法・4. 法令上の制限 -->
+        <!-- 4. 法令上の制限 -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">3. 借地借家法 ／ 4. 法令上の制限（建築基準法・区分所有法）</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 法令上の制限（都市計画法・建築基準法・区分所有法・農地法）</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>借地借家法</strong>：一時使用・使用貸借・青空駐車場は<span class="blank">適用除外</span>。普通借地権（当初<span class="blank">30年以上</span>、更新20年→10年）、一般定期借地権（<span class="blank">50年以上</span>・書面）、事業用定期借地権（<span class="blank">10年以上50年未満</span>・<span class="blank">必ず公正証書</span>・居住用不可）。定期借家契約は書面＋事前説明、床面積<span class="blank">200㎡未満</span>の居住用はやむを得ない事情で<span class="blank">1ヵ月前</span>中途解約可。対抗力：借地＝<span class="blank">建物登記</span>、借家＝<span class="blank">引渡し</span>。</li>
-            <li><strong>都市計画法（開発許可不要面積）</strong>：市街化区域<span class="blank">1,000㎡未満</span>、市街化調整区域は原則すべて許可要、非線引き・準都市計画区域<span class="blank">3,000㎡未満</span>、都市計画区域外10,000㎡未満。</li>
-            <li><strong>建築基準法</strong>：幅員4m以上道路に<span class="blank">2m以上</span>接道。2項道路（4m未満）は中心線から2m後退（<span class="blank">セットバック部分は敷地面積から除外</span>）。建蔽率緩和：角地＋10%、防火地域耐火等＋10%（両方＋20%）、指定80%＋防火地域耐火等は<span class="blank">100%</span>。容積率は前面道路<span class="blank">12m未満</span>の場合、「指定容積率」と「前面道路幅員×法定乗数（住居系<span class="blank">4/10</span>、その他<span class="blank">6/10</span>）」の<span class="blank">小さい方</span>。2地域またがり：建蔽容積＝加重平均、用途＝過半、防火＝厳しい方。</li>
+            <li><strong>都市計画法</strong>：開発許可不要面積＝市街化<span class="blank">1,000㎡未満</span>、調整は原則要、非線引き・準都市<span class="blank">3,000㎡未満</span>。用途地域は全<span class="blank">13種類</span>（住居8・商業2・工業3、<span class="blank">工業専用地域は住宅建築不可</span>）。</li>
+            <li><strong>建築基準法</strong>：幅員4m道路に<span class="blank">2m以上</span>接道。2項道路セットバック（中心線2m・片側川崖4m・<span class="blank">敷地面積から除外</span>）。建蔽率緩和：角地＋10%・防火/準防火＋10%（両方＋20%）、指定80%＋防火耐火＝<span class="blank">100%</span>。容積率前面道路制限（12m未満：住居系<span class="blank">4/10</span>、その他<span class="blank">6/10</span>の小さい方）。2地域またがり：建蔽容積＝加重平均、用途＝過半、防火＝厳しい方。2025年4月全建築物省エネ義務化・4号特例縮小。</li>
           </ul>
-          <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-3.5 text-sm">
+          <div class="rounded-xl border-2 border-slate-300 bg-[#F8FAFC] p-3.5 text-sm">
             <strong>★ 実技計算ステップ例（敷地200㎡・セットバック20㎡・前面道路4m・住居系4/10・建蔽60%・容積200%・角地）：</strong><br>
-            ①有効敷地面積：<span class="blank">180㎡</span> ／ ②建蔽率：70% ⇒ 建築面積上限：<span class="blank">126㎡</span> ／ ③容積率：指定200% vs (4m×4/10＝160%) ⇒ 160% ⇒ 延べ面積上限：<span class="blank">288㎡</span>
+            ①有効敷地面積：<span class="blank">180㎡</span> ／ ②建蔽率70% ⇒ 建築面積上限：<span class="blank">126㎡</span> ／ ③容積率160% ⇒ 延べ面積上限：<span class="blank">288㎡</span>
           </div>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
-                  <th>区分所有法 決議事項（2026年4月改正）</th>
-                  <th>決議の母数（分母）</th>
-                  <th>必要な賛成割合</th>
+                  <th>農地法（3・4・5条）</th>
+                  <th>内容</th>
+                  <th>原則の許可権者</th>
+                  <th>市街化区域内の特例</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="font-bold">普通決議（管理者選任・大規模修繕等）</td>
-                  <td><span class="blank">総会出席者</span></td>
-                  <td>各<span class="blank">過半数</span></td>
+                  <td class="font-bold">3条（権利移動）</td>
+                  <td>農地のまま売買・賃貸</td>
+                  <td><span class="blank">農業委員会</span>の許可</td>
+                  <td>特例なし（許可必要）</td>
                 </tr>
                 <tr>
-                  <td class="font-bold">特別決議（規約変更・重大変更等）</td>
-                  <td><span class="blank">総会出席者</span>（※各過半数出席の定足数あり）</td>
-                  <td>各<span class="blank">3/4以上</span>（バリアフリー等は2/3以上）</td>
+                  <td class="font-bold">4条（自己転用）</td>
+                  <td>自分の農地を宅地等へ転用</td>
+                  <td><span class="blank">都道府県知事等</span>の許可</td>
+                  <td>農業委員会への<span class="blank">事前届出</span></td>
                 </tr>
                 <tr>
-                  <td class="font-bold">建替え決議・建物敷地売却決議等</td>
-                  <td><span class="blank">全区分所有者・議決権</span>（※所在不明者除外可）</td>
-                  <td>原則 各<span class="blank">4/5以上</span>（5客観的事由で各<span class="blank">3/4以上</span>）</td>
+                  <td class="font-bold">5条（転用目的権利移動）</td>
+                  <td>宅地等にするため売買・賃貸</td>
+                  <td><span class="blank">都道府県知事等</span>の許可</td>
+                  <td>農業委員会への<span class="blank">事前届出</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 5. 不動産の税金・6. 有効活用 -->
+        <!-- 5. 不動産の税金 / 6. 有効活用 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">5. 不動産の税金 ／ 6. 有効活用と投資指標</h3>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>取得・保有税</strong>：不動産取得税は土地・住宅<span class="blank">3%</span>、宅地1/2、新築<span class="blank">1,200万円</span>（長期優良1,300万円）控除（床40〜240㎡）、相続非課税。印紙税は土地賃貸課税・<span class="blank">建物賃貸非課税</span>・電子契約非課税。固定資産税（1.4%）・都市計画税（0.3%）は1月1日所有者課税。小規模住宅用地（200㎡以下）は固定<span class="blank">1/6</span>・都計<span class="blank">1/3</span>。</li>
-            <li><strong>譲渡所得</strong>：判定は<span class="blank">譲渡年1月1日時点</span>で5年以下＝短期（<span class="blank">39.63%</span>）、5年超＝長期（<span class="blank">20.315%</span>）。概算取得費＝譲渡収入×<span class="blank">5%</span>。</li>
+            <li><strong>取得・保有税</strong>：不動産取得税（土地住宅<span class="blank">3%</span>・宅地1/2・新築<span class="blank">1,200万/1,300万</span>控除・床40〜240㎡・相続非課税）、印紙税（<span class="blank">建物賃貸借非課税</span>・電子非課税）、固定資産税1.4%・都計税0.3%（1/1所有者課税、小規模住宅用地200㎡以下は固定<span class="blank">1/6</span>・都計<span class="blank">1/3</span>、新築1/2減額40〜240㎡）。</li>
+            <li><strong>譲渡所得</strong>：取得費＝購入代＋仲介手数料＋登録免許税・不動産取得税＋改良費（<span class="blank">建物は減価償却費を控除</span>、修繕費・固定資産税は含めない）、概算取得費<span class="blank">5%</span>。譲渡費用＝売却仲介手数料・測量費・取壊し費・立退料（抵当権抹消費用は含めない）。<span class="blank">譲渡年1/1時点</span>で5年以下＝短期（<span class="blank">39.63%</span>）、5年超＝長期（<span class="blank">20.315%</span>）。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -1304,31 +1173,31 @@
                 <tr>
                   <td class="font-bold">① 3,000万円特別控除</td>
                   <td><span class="blank">制限なし</span></td>
-                  <td>譲渡所得から最高<span class="blank">3,000万円</span>控除</td>
+                  <td>最高<span class="blank">3,000万円</span>控除</td>
                   <td>親族売却NG。住宅ローン控除と併用不可。</td>
                 </tr>
                 <tr>
                   <td class="font-bold">② 軽減税率の特例</td>
                   <td><span class="blank">10年超</span></td>
-                  <td>6,000万円以下部分を<span class="blank">14.21%</span>に軽減</td>
+                  <td>6,000万以下<span class="blank">14.21%</span></td>
                   <td><span class="blank">①と併用可能</span>。住宅ローン控除と併用不可。</td>
                 </tr>
                 <tr>
                   <td class="font-bold">③ 居住用財産買換え特例</td>
                   <td><span class="blank">10年超</span></td>
-                  <td>課税の<span class="blank">繰延べ</span>（売却1億円以下）</td>
+                  <td>課税の<span class="blank">繰延べ</span>（売却1億以下）</td>
                   <td>①・②・住宅ローン控除すべて併用不可。</td>
                 </tr>
                 <tr>
                   <td class="font-bold">④ 空き家3,000万円控除</td>
                   <td>旧耐震（S56.5.31以前）</td>
-                  <td>最高3,000万（相続人3人以上は<span class="blank">2,000万円</span>）</td>
+                  <td>最高3,000万（相続人3人以上<span class="blank">2,000万</span>）</td>
                   <td>買主が翌年2/15迄に取壊し・耐震改修でも可。</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="text-sm"><strong>有効活用・投資指標：</strong>等価交換方式（借入不要・土地所有権一部移転）、建設協力金方式（テナントから建設資金借入・建物所有権は土地所有者）。<strong>NOI利回り</strong>＝(年間賃料−年間運営費用)÷購入価格×100（※<span class="blank">減価償却費・支払利息は引かない</span>）。物件利回り＞借入金利で正のレバレッジ。</p>
+          <p class="text-sm"><strong>その他特例・有効活用・利回り：</strong>収用等の<span class="blank">5,000万円特別控除</span>、固定資産交換特例。有効活用5手法（自己建設・事業受託・等価交換・建設協力金・定期借地権）。<strong>NOI利回り</strong>＝(年間賃料−年間運営費用)÷購入価格×100（※<span class="blank">減価償却費・支払利息は引かない</span>）。物件利回り＞借入金利で正のレバレッジ。</p>
         </div>
       </div>
     </section>
@@ -1337,29 +1206,34 @@
     <!-- 第6章：相続・事業承継 -->
     <!-- ===================================================================== -->
     <section id="ch6" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4">
-        <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 06</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold">第6章 相続・事業承継</h2>
+      <div class="bg-[#1B365D] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-amber-300 tracking-wider uppercase">CHAPTER 06</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">第6章 相続・事業承継</h2>
+        </div>
+        <div class="chapter-controls flex items-center gap-1.5">
+          <button type="button" data-chapter-hide="ch6" class="px-2.5 py-1 text-xs font-bold rounded bg-white/15 hover:bg-white/25 transition">この章を隠す</button>
+          <button type="button" data-chapter-show="ch6" class="px-2.5 py-1 text-xs font-bold rounded bg-rose-600 hover:bg-rose-500 transition">この章を表示</button>
+        </div>
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
-        <div class="rounded-xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 p-4">
+        <div class="rounded-xl bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-[#D97706] p-4">
           <h3 class="text-sm sm:text-base font-extrabold text-amber-900 mb-2">★ 2026年4月1日基準 重要法改正ハイライト</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-            <li><strong>教育資金の一括贈与の非課税措置の終了</strong>：<span class="blank">2026年3月31日をもって新規拠出終了</span>（※同日までの拠出分は継続適用）。</li>
-            <li><strong>事業承継税制「計画提出期限」延長</strong>：法人版特例は<span class="blank">2027年9月30日</span>（実施2027年末）、個人版は<span class="blank">2028年9月30日</span>（実施2028年末）。</li>
-            <li><strong>生前贈与の大改正（2024年〜）</strong>：暦年課税の生前贈与加算が3年→<span class="blank">7年以内</span>に延長（延長4年間分は計<span class="blank">100万円</span>控除）。相続時精算課税に特別控除2,500万円とは別枠で<span class="blank">年110万円の基礎控除</span>を新設。</li>
-            <li><strong>タワマン等評価見直し</strong>：評価水準が<span class="blank">60%（0.6）未満</span>なら0.6になるよう補正。</li>
+            <li><strong>教育資金の一括贈与の非課税終了</strong>：<span class="blank">2026年3月31日をもって新規拠出終了</span>（扶養義務者間の都度贈与はもともと非課税）。</li>
+            <li><strong>事業承継税制の計画提出期限延長</strong>：法人版特例＝<span class="blank">2027年9月30日</span>、個人版＝<span class="blank">2028年9月30日</span>。</li>
+            <li><strong>生前贈与の大改正</strong>：暦年課税の生前贈与加算が<span class="blank">7年以内</span>に延長（延長4年分は計<span class="blank">100万円</span>控除）。相続時精算課税に<span class="blank">年110万円の基礎控除</span>新設。タワマン等評価水準<span class="blank">60%（0.6）</span>補正。</li>
           </ul>
         </div>
-        <div class="rounded-xl bg-slate-100 border border-slate-300 border-l-4 border-l-slate-500 p-3.5 text-xs sm:text-sm text-slate-700">
-          <strong>【注意：基準外の改正】</strong>課税時期前5年以内取得の貸付用不動産を通常の取引価額で評価する見直しは2027年1月予定のため基準外です。
+        <div class="rounded-xl bg-[#F3F4F6] border border-slate-300 border-l-4 border-l-[#6B7280] p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>【基準外注意】</strong>課税時期前5年以内取得の貸付用不動産評価見直しは2027年1月予定のため基準外です。
         </div>
 
         <!-- 1. 贈与と贈与税 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">1. 贈与と贈与税</h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -1372,53 +1246,50 @@
                 <tr>
                   <td class="font-bold">対象者</td>
                   <td>制限なし</td>
-                  <td>贈与者：<span class="blank">60歳以上</span>の父母・祖父母 ／ 受贈者：<span class="blank">18歳以上</span>の子・孫</td>
+                  <td>贈与者：<span class="blank">60歳以上</span>父母・祖父母 ／ 受贈者：<span class="blank">18歳以上</span>子・孫</td>
                 </tr>
                 <tr>
                   <td class="font-bold">控除・税率</td>
-                  <td>基礎控除<span class="blank">年110万円</span> ／ 超過累進10〜55%</td>
-                  <td>基礎控除<span class="blank">年110万円</span>（申告・加算不要）＋特別控除<span class="blank">2,500万円</span> ／ 超過一律<span class="blank">20%</span></td>
+                  <td>基礎控除<span class="blank">年110万円</span> ／ 10〜55%</td>
+                  <td>基礎<span class="blank">年110万円</span>（申告・加算不要）＋特別<span class="blank">2,500万円</span> ／ 超過一律<span class="blank">20%</span></td>
                 </tr>
                 <tr>
                   <td class="font-bold">相続時・撤回</td>
-                  <td>相続開始前<span class="blank">7年以内</span>贈与を加算（延長4年分は計100万円控除）</td>
-                  <td>基礎110万円超部分を贈与時価額で加算。<span class="blank">一度選択すると暦年課税に戻せない</span>。</td>
+                  <td>相続前<span class="blank">7年以内</span>加算（延長4年計100万控除）</td>
+                  <td>110万超部分を贈与時価額で加算。<span class="blank">一度選択すると暦年へ戻せない</span>。</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>贈与の特例・ルール</strong>：申告期限は翌年<span class="blank">2/1〜3/15</span>（受贈者納税・延納最長5年・<span class="blank">物納不可</span>）。<strong>おしどり贈与</strong>（婚姻<span class="blank">20年以上</span>・<span class="blank">2,000万円</span>非課税・7年加算対象外）。<strong>住宅取得等資金</strong>（省エネ等<span class="blank">1,000万円</span>・その他<span class="blank">500万円</span>）。<strong>結婚・子育て資金</strong>（1,000万円うち結婚300万円、2027年3月末迄）。負担付贈与は不動産も<span class="blank">時価</span>評価、死因贈与は<span class="blank">相続税</span>課税。</li>
-          </ul>
+          <p class="text-sm"><strong>申告・特例：</strong>申告翌年<span class="blank">2/1〜3/15</span>（受贈者納税・延納5年・<span class="blank">物納不可</span>）。負担付贈与は不動産も<span class="blank">時価</span>評価、死因贈与は<span class="blank">相続税</span>。おしどり贈与（婚姻<span class="blank">20年以上</span>・<span class="blank">2,000万円</span>・7年加算対象外）、住宅取得等資金（省エネ等<span class="blank">1,000万円</span>・他<span class="blank">500万円</span>）、結婚子育て（1,000万うち結婚300万・2027/3末迄）。</p>
         </div>
 
-        <!-- 2. 相続と民法・3. 相続税6ステップ -->
+        <!-- 2. 相続と民法 / 3. 相続税6ステップ -->
         <div class="space-y-3">
-          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">2. 相続と民法 ／ 3. 相続税の計算6ステップ</h3>
+          <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">2. 相続と民法 ／ 3. 相続税の計算完全6ステップ</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><strong>法定相続分</strong>：第1順位（子）＝配偶者1/2：子1/2、第2順位（直系尊属）＝2/3：1/3、第3順位（兄弟姉妹）＝3/4：1/4（半血兄弟は全血の<span class="blank">1/2</span>）。<span class="blank">相続放棄は代襲相続の原因にならない</span>。兄弟姉妹の代襲は甥・姪の<span class="blank">1代限り</span>。</li>
-            <li><strong>承認・放棄・遺言・遺留分</strong>：熟慮期間<span class="blank">3ヵ月</span>（限定承認は<span class="blank">全員共同</span>、放棄は<span class="blank">単独</span>）。自筆証書遺言は財産目録PC可・<span class="blank">法務局保管制度利用で検認不要</span>。公正証書遺言は証人<span class="blank">2人以上</span>・検認不要。遺留分は<span class="blank">兄弟姉妹にはなし</span>（直系尊属のみ<span class="blank">1/3</span>、それ以外<span class="blank">1/2</span>、生前放棄は家裁許可で可）。</li>
+            <li><strong>法定相続・代襲・承認放棄</strong>：第1順位（子）1/2：1/2、第2順位（直系尊属）2/3：1/3、第3順位（兄弟姉妹）3/4：1/4（半血は全血の<span class="blank">1/2</span>）。<span class="blank">相続放棄は代襲原因にならない</span>。兄弟姉妹代襲は甥姪<span class="blank">1代限り</span>。熟慮期間<span class="blank">3ヵ月</span>（限定承認は<span class="blank">全員共同</span>、放棄は<span class="blank">単独</span>）。</li>
+            <li><strong>遺言・遺留分・成年後見</strong>：自筆証書遺言は財産目録PC可・<span class="blank">法務局保管で検認不要</span>。公正証書遺言は証人<span class="blank">2人以上</span>・検認不要。遺留分は<span class="blank">兄弟姉妹にはなし</span>（直系尊属のみ<span class="blank">1/3</span>、他<span class="blank">1/2</span>、時効1年/10年、生前放棄は家裁許可）。任意後見は公正証書契約・任意後見監督人選任で効力発生。</li>
           </ul>
-          <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-4 text-sm space-y-1.5">
+          <div class="rounded-xl border-2 border-slate-300 bg-[#F8FAFC] p-4 text-sm space-y-1.5">
             <div class="font-extrabold text-[#1B365D]">★ 相続税の計算6ステップ</div>
             <ol class="list-decimal pl-5 space-y-1">
-              <li><strong>課税価格</strong>：死亡保険金・死亡退職金はそれぞれ<span class="blank">500万円×法定相続人の数</span>が非課税（※放棄者・相続人以外の孫は不可）。<span class="blank">香典返し・墓石購入費・法要費用は控除不可</span>。</li>
-              <li><strong>基礎控除</strong>：<span class="blank">3,000万円 ＋ 600万円 × 法定相続人の数</span>（※放棄者も含める。養子は実子あり<span class="blank">1人</span>・なし<span class="blank">2人</span>迄）。</li>
-              <li><strong>相続税の総額</strong>：課税遺産総額を法定相続分で按分し速算表（10〜55%）を掛けて合算。</li>
-              <li><strong>算出税額</strong>：相続税の総額を実際の取得割合で按分。</li>
-              <li><strong>加算・控除</strong>：<strong>2割加算</strong>（配偶者・一親等血族・代襲孫以外は20%加算：兄弟姉妹・孫養子・長男の妻等）。<strong>配偶者の税額軽減</strong>（<span class="blank">1億6,000万円</span>または法定相続分の多い方までゼロ、申告必須）。未成年者控除（18歳−満年齢）×<span class="blank">10万円</span>、障害者控除（85歳−満年齢）×10万円（特別20万円）。</li>
-              <li><strong>申告・納付</strong>：相続開始を知った日の翌日から<span class="blank">10ヵ月以内</span>。延納（10万円超）、物納（優先順位：第1＝不動産・国債・上場株等→第2＝非上場株→第3＝動産）。</li>
+              <li><strong>課税価格</strong>：死亡保険金・死亡退職金は各<span class="blank">500万円×法定相続人の数</span>非課税（放棄者・相続人以外の孫不可）。<span class="blank">香典返し・墓石購入費・法要費用・団信付き住宅ローン</span>は債務控除不可。</li>
+              <li><strong>基礎控除</strong>：<span class="blank">3,000万円 ＋ 600万円 × 法定相続人の数</span>（放棄者含む、養子は実子あり<span class="blank">1人</span>・なし<span class="blank">2人</span>迄）。</li>
+              <li><strong>相続税の総額 → 算出税額</strong>：法定相続分按分→速算表合算→実際の取得割合で按分。</li>
+              <li><strong>加算・控除</strong>：<strong>2割加算</strong>（兄弟姉妹・孫養子・長男の妻等）。<strong>配偶者の税額軽減</strong>（<span class="blank">1億6,000万円</span>または法定相続分の多い方迄ゼロ、申告必須）。未成年者控除（18歳−満年齢）×10万、障害者控除（85歳−満年齢）×10万（特別20万）、相次相続控除（10年以内）。</li>
+              <li><strong>申告・納付</strong>：相続開始を知った日の翌日から<span class="blank">10ヵ月以内</span>。延納（10万円超）、物納（第1順位＝不動産・国債・上場株等 → 第2＝非上場株 → 第3＝動産）。</li>
             </ol>
           </div>
         </div>
 
-        <!-- 4. 財産評価・5. 事業承継対策 -->
+        <!-- 4. 財産評価 / 5. 事業承継対策 -->
         <div class="space-y-3">
           <h3 class="text-lg font-extrabold text-[#1B365D] border-b-2 border-slate-200 pb-1">4. 財産評価 ／ 5. 事業承継対策</h3>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>宅地・建物評価</strong>：自用地・使用貸借＝100%。貸宅地＝自用地×(1−借地権割合)。<strong>貸家建付地</strong>＝自用地×(1−借地権割合×<span class="blank">30%</span>×賃貸割合)（※空室除外）。建築中家屋＝投下費用現価の<span class="blank">70%</span>。</li>
+            <li><strong>宅地・建物評価</strong>：路線価方式は「路線価×奥行価格補正率」が高い方を<span class="blank">正面路線</span>として側方・二方加算。自用地・使用貸借＝100%、貸宅地＝自用地×(1−借地権割合)、<strong>貸家建付地</strong>＝自用地×(1−借地権割合×<span class="blank">30%</span>×賃貸割合)（※空室除外）。建築中家屋＝投下費用現価の<span class="blank">70%</span>。</li>
           </ul>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <div class="table-wrap">
             <table class="study-table">
               <thead>
                 <tr>
@@ -1433,7 +1304,7 @@
                   <td class="font-bold">① 特定居住用宅地等（自宅）</td>
                   <td><span class="blank">330㎡</span></td>
                   <td><span class="blank">80%</span></td>
-                  <td>配偶者は無条件OK。同居親族は申告期限迄居住・所有。家なき子は相続前<span class="blank">3年間</span>自己・配偶者・三親等内等所有家屋に居住なし。</td>
+                  <td>配偶者無条件OK。家なき子は相続前<span class="blank">3年間</span>自己・配偶者・三親等内等所有家屋に居住なし。</td>
                 </tr>
                 <tr>
                   <td class="font-bold">② 特定事業用宅地等（店舗等）</td>
@@ -1451,9 +1322,8 @@
             </table>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm">
-            <li><strong>併用ルール</strong>：①＋②は<span class="blank">完全併用可（最大730㎡）</span>。③併用時は「①×(200/330)＋②×(200/400)＋③ ≦ <span class="blank">200㎡</span>」。税額ゼロでも申告必須。</li>
-            <li><strong>株式評価</strong>：上場株式は4価格（終値・当月・前月・前々月平均）の<span class="blank">最も低い価額</span>。ゴルフ会員権<span class="blank">70%</span>。非上場株式は同族株主＝原則的評価（大＝類似業種比準、小＝純資産※法人税等相当額<span class="blank">37%</span>控除、中＝併用）、少数株主＝<span class="blank">配当還元方式</span>。</li>
-            <li><strong>事業承継税制・民法特例</strong>：法人版特例（全株式・贈与相続とも<span class="blank">100%猶予</span>・最大<span class="blank">3人</span>・計画提出<span class="blank">2027年9月30日</span>迄）、個人版（100%猶予・計画提出<span class="blank">2028年9月30日</span>迄・<span class="blank">小規模宅地特例と併用不可</span>）。経営承継円滑化法の民法特例は推定相続人全員合意等で<span class="blank">除外合意・固定合意</span>が可能。</li>
+            <li><strong>併用・株式評価</strong>：①＋②は<span class="blank">完全併用可（最大730㎡）</span>。③併用時は「①×(200/330)＋②×(200/400)＋③ ≦ <span class="blank">200㎡</span>」。上場株式は4価格の<span class="blank">最も低い価額</span>、ゴルフ会員権<span class="blank">70%</span>。非上場株式：同族株主（大＝類似業種比準、小＝純資産※法人税等相当額<span class="blank">37%</span>控除、中＝併用）、少数株主＝<span class="blank">配当還元方式</span>。</li>
+            <li><strong>事業承継対策</strong>：法人版特例（全株式・贈与相続とも<span class="blank">100%猶予</span>・最大<span class="blank">3人</span>・計画提出<span class="blank">2027年9月30日</span>迄）、個人版（計画提出<span class="blank">2028年9月30日</span>迄・<span class="blank">小規模宅地特例と併用不可</span>）。自社株引下げ（役員退職金・法人取得後3年以内不動産は取引価額評価）、種類株式（無議決権・黄金株）、民法特例（推定相続人全員合意等で<span class="blank">除外合意・固定合意</span>）、M&A手法（株式譲渡・事業譲渡・合併・会社分割）。</li>
           </ul>
         </div>
       </div>
@@ -1462,14 +1332,12 @@
   </main>
 
   <!-- ページ上部へ戻るボタン -->
-  <button id="backToTop" type="button" aria-label="ページ上部へ戻る" class="fixed bottom-5 right-5 z-40 hidden items-center justify-center w-12 h-12 rounded-full bg-[#1B365D] hover:bg-slate-800 text-white shadow-lg border border-white/20 transition transform active:scale-95">
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
+  <button id="backToTop" type="button" aria-label="ページ上部へ戻る" class="fixed bottom-5 right-5 z-40 hidden items-center justify-center px-3.5 py-2.5 rounded-full bg-[#0F2544] hover:bg-slate-800 text-white text-xs font-bold shadow-lg border border-white/20 transition transform active:scale-95">
+    ▲ 上へ戻る
   </button>
 
   <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-slate-500">
-    FP2級 完全まとめテキスト（2026〜2027年度版 ｜ 法令基準日：2026年4月1日）
+    FP2級 完全まとめテキスト（2026〜2027年度版・完全網羅版 ｜ 法令基準日：2026年4月1日）
   </footer>
 
   <!-- ==================== インタラクティブ制御スクリプト ==================== -->
@@ -1479,21 +1347,18 @@
       const totalCount = blanks.length;
       const progressText = document.getElementById('progressText');
       const progressBar = document.getElementById('progressBar');
-      const progressPercent = document.getElementById('progressPercent');
       const btnHideAll = document.getElementById('btnHideAll');
       const btnShowAll = document.getElementById('btnShowAll');
       const backToTop = document.getElementById('backToTop');
 
-      // 進捗表示を更新する関数
       function updateProgress() {
         const revealedCount = blanks.filter(el => el.classList.contains('revealed')).length;
         const pct = totalCount > 0 ? Math.round((revealedCount / totalCount) * 100) : 0;
-        progressText.textContent = `表示中：${revealedCount} / ${totalCount} 箇所`;
+        progressText.textContent = `表示中: ${revealedCount} / ${totalCount} 箇所 (${pct}%)`;
         progressBar.style.width = `${pct}%`;
-        progressPercent.textContent = `${pct}%`;
       }
 
-      // 各ブランク要素の初期化とクリック/キーボードイベント設定
+      // 各ブランクの初期化とクリック/キーボードイベント
       blanks.forEach(el => {
         el.setAttribute('tabindex', '0');
         el.setAttribute('role', 'button');
@@ -1515,7 +1380,7 @@
         });
       });
 
-      // 「すべて隠す」ボタン
+      // 全体「すべて隠す」「すべて表示」
       btnHideAll.addEventListener('click', () => {
         blanks.forEach(el => {
           el.classList.remove('revealed');
@@ -1524,7 +1389,6 @@
         updateProgress();
       });
 
-      // 「すべて表示」ボタン
       btnShowAll.addEventListener('click', () => {
         blanks.forEach(el => {
           el.classList.add('revealed');
@@ -1533,7 +1397,32 @@
         updateProgress();
       });
 
-      // 「ページ上部へ戻る」ボタンの表示制御
+      // 各章ごとの「この章を隠す」「この章を表示」
+      document.querySelectorAll('[data-chapter-hide]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = document.getElementById(btn.getAttribute('data-chapter-hide'));
+          if (!sec) return;
+          sec.querySelectorAll('.blank').forEach(el => {
+            el.classList.remove('revealed');
+            el.setAttribute('aria-pressed', 'false');
+          });
+          updateProgress();
+        });
+      });
+
+      document.querySelectorAll('[data-chapter-show]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = document.getElementById(btn.getAttribute('data-chapter-show'));
+          if (!sec) return;
+          sec.querySelectorAll('.blank').forEach(el => {
+            el.classList.add('revealed');
+            el.setAttribute('aria-pressed', 'true');
+          });
+          updateProgress();
+        });
+      });
+
+      // 「▲ 上へ戻る」ボタン制御
       window.addEventListener('scroll', () => {
         if (window.scrollY > 300) {
           backToTop.classList.remove('hidden');
@@ -1548,7 +1437,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // 初期進捗を反映
       updateProgress();
     })();
   </script>
