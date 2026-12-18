@@ -20,6 +20,8 @@
     --text: #1E293B;
     --muted: #64748B;
     --border: #CBD5E1;
+    --container-max: 1280px;
+    --slide-zoom: 100%;
   }
 
   * { box-sizing: border-box; }
@@ -30,41 +32,42 @@
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
+    font-size: 15px;
   }
 
   /* Hero Header */
   .hero {
     background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%);
     color: #fff;
-    padding: 20px 20px 18px;
+    padding: 22px 20px 20px;
     border-bottom: 4px solid var(--gold);
   }
   .hero-inner {
-    max-width: 1060px;
+    max-width: var(--container-max);
     margin: 0 auto;
   }
   .hero-badge {
     display: inline-block;
     background: var(--gold);
     color: #fff;
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     letter-spacing: 0.04em;
     margin-bottom: 8px;
   }
   .hero h1 {
     margin: 0 0 6px;
-    font-size: clamp(20px, 3vw, 27px);
+    font-size: clamp(22px, 3.2vw, 30px);
     font-weight: 800;
     letter-spacing: 0.02em;
   }
   .hero-sub {
     margin: 0;
-    font-size: 13px;
-    color: #CBD5E1;
+    font-size: 14.5px;
+    color: #E2E8F0;
   }
 
   /* Sticky Navigation + Toolbar */
@@ -80,10 +83,10 @@
 
   /* Field Tabs A-F */
   .tabs-bar {
-    max-width: 1060px;
+    max-width: var(--container-max);
     margin: 0 auto;
     display: flex;
-    gap: 4px;
+    gap: 5px;
     padding: 8px 14px 0;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -94,13 +97,13 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 8px 12px;
+    padding: 9px 14px;
     border: 1px solid var(--border);
     border-bottom: none;
     border-radius: 8px 8px 0 0;
     background: #E2E8F0;
     color: #334155;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -118,9 +121,9 @@
   }
   .tab-badge {
     display: inline-block;
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 1px 7px;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.12);
   }
@@ -135,9 +138,9 @@
     background: #FFFFFF;
   }
   .toolbar {
-    max-width: 1060px;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 8px 14px;
+    padding: 9px 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -154,8 +157,8 @@
   .btn {
     border: none;
     border-radius: 6px;
-    padding: 6px 11px;
-    font-size: 12px;
+    padding: 7px 12px;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -190,15 +193,20 @@
     border: none;
     background: #F8FAFC;
     color: #475569;
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 6px 11px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
+    white-space: nowrap;
   }
   .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
   .seg-btn.active {
     background: var(--crimson);
+    color: #fff;
+  }
+  .seg-group.zoom-group .seg-btn.active {
+    background: var(--navy);
     color: #fff;
   }
 
@@ -210,9 +218,9 @@
   .search-input {
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 5px 26px 5px 9px;
-    font-size: 12px;
-    width: 175px;
+    padding: 6px 28px 6px 10px;
+    font-size: 13.5px;
+    width: 190px;
     outline: none;
     transition: border-color 0.15s;
   }
@@ -223,7 +231,7 @@
     background: none;
     border: none;
     color: #94A3B8;
-    font-size: 14px;
+    font-size: 16px;
     cursor: pointer;
     display: none;
     padding: 0 2px;
@@ -235,13 +243,13 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--navy);
   }
   .progress-track {
-    width: 96px;
-    height: 8px;
+    width: 100px;
+    height: 9px;
     background: #E2E8F0;
     border-radius: 999px;
     overflow: hidden;
@@ -259,12 +267,12 @@
     border-top: 1px solid #E2E8F0;
   }
   .chapter-nav {
-    max-width: 1060px;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 6px 14px;
+    padding: 7px 14px;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     overflow-x: auto;
     scrollbar-width: thin;
   }
@@ -274,8 +282,8 @@
     border: 1px solid #CBD5E1;
     color: #334155;
     border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 11.5px;
+    padding: 4px 12px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
@@ -289,14 +297,14 @@
   .ch-pill .ch-num {
     color: var(--crimson);
     font-weight: 800;
-    margin-right: 3px;
+    margin-right: 4px;
   }
   .ch-pill:hover .ch-num { color: var(--gold-light); }
 
   /* Main Container */
   .main {
-    max-width: 1060px;
-    margin: 16px auto 60px;
+    max-width: var(--container-max);
+    margin: 16px auto 64px;
     padding: 0 14px;
   }
 
@@ -304,8 +312,8 @@
     background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
     color: #fff;
     border-radius: 10px;
-    padding: 14px 18px;
-    margin-bottom: 14px;
+    padding: 15px 20px;
+    margin-bottom: 16px;
     border-left: 6px solid var(--gold);
     display: flex;
     flex-wrap: wrap;
@@ -315,12 +323,13 @@
   }
   .field-header-card h2 {
     margin: 0;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
   }
   .field-header-meta {
-    font-size: 12px;
+    font-size: 13.5px;
     color: #E2E8F0;
+    margin-top: 2px;
   }
 
   /* Slide-by-Slide Pager */
@@ -328,20 +337,20 @@
     display: none;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
   }
   .pager-bar.show { display: flex; }
   .pager-info {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--navy);
-    min-width: 120px;
+    min-width: 140px;
     text-align: center;
   }
 
@@ -351,16 +360,16 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     overflow: hidden;
-    scroll-margin-top: 155px;
+    scroll-margin-top: 170px;
   }
   .slide-card.hidden-by-filter { display: none; }
 
   .slide-bar {
     background: #F8FAFC;
     border-bottom: 1px solid #E2E8F0;
-    padding: 6px 12px;
+    padding: 8px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -370,34 +379,34 @@
   .slide-title-meta {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
+    gap: 9px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--navy);
   }
   .slide-page-badge {
     background: var(--navy);
     color: #fff;
-    font-size: 11px;
-    padding: 1px 8px;
+    font-size: 12px;
+    padding: 2px 9px;
     border-radius: 999px;
   }
   .slide-blank-count {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     font-weight: 600;
   }
   .slide-actions {
     display: flex;
-    gap: 5px;
+    gap: 6px;
   }
   .mini-btn {
     background: #fff;
     border: 1px solid #CBD5E1;
     color: #334155;
     border-radius: 5px;
-    padding: 2px 8px;
-    font-size: 11px;
+    padding: 4px 10px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.12s;
@@ -416,10 +425,18 @@
     width: 100%;
     background: #fff;
     position: relative;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-stage.placeholder-content {
+    aspect-ratio: 764 / 556;
+  }
+  .slide-stage.placeholder-full {
     aspect-ratio: 841.9 / 595;
   }
   .slide-stage svg {
-    width: 100%;
+    width: var(--slide-zoom);
+    min-width: 100%;
     height: auto;
     display: block;
     user-select: text;
@@ -444,7 +461,7 @@
   .blank-item.is-blank:not(.revealed) .blank-cover {
     fill: var(--pink-bg);
     stroke: var(--pink-border);
-    stroke-width: 1.1;
+    stroke-width: 1.15;
     stroke-dasharray: 3 2;
     transition: fill 0.12s, stroke 0.12s;
   }
@@ -504,7 +521,7 @@
     border-radius: 10px;
     border: 1px dashed var(--border);
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
   }
   .empty-notice.show { display: block; }
@@ -519,9 +536,9 @@
     color: #fff;
     border: none;
     border-radius: 999px;
-    width: 44px;
-    height: 44px;
-    font-size: 18px;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(15, 37, 68, 0.3);
@@ -535,17 +552,20 @@
   @media (max-width: 700px) {
     .hero { padding: 14px 12px; }
     .tabs-bar { padding: 6px 8px 0; }
-    .field-tab { padding: 7px 9px; font-size: 12px; }
+    .field-tab { padding: 8px 10px; font-size: 13px; }
     .toolbar { padding: 7px 10px; gap: 6px; }
-    .search-input { width: 135px; }
-    .main { padding: 0 8px; margin-top: 10px; }
-    .slide-card { scroll-margin-top: 205px; margin-bottom: 12px; }
+    .btn, .seg-btn { font-size: 12.5px; padding: 6px 9px; }
+    .search-input { width: 145px; font-size: 13px; }
+    .main { padding: 0 6px; margin-top: 10px; }
+    .slide-card { scroll-margin-top: 225px; margin-bottom: 14px; }
   }
 
   @media print {
     .sticky-wrap, .fab-top, .slide-actions, .pager-bar { display: none !important; }
     body { background: #fff; }
     .main { max-width: 100%; margin: 0; padding: 0; }
+    .slide-stage { overflow: visible !important; }
+    .slide-stage svg { width: 100% !important; }
     .slide-card {
       box-shadow: none;
       border: 1px solid #CBD5E1;
@@ -581,6 +601,11 @@
         <button class="btn btn-red" id="btnHideField">すべて隠す</button>
         <button class="btn btn-navy" id="btnShowField">すべて表示</button>
         <button class="btn btn-outline" id="btnViewMode" title="一覧表示と1ページずつのスライド表示を切替">1枚ずつ表示</button>
+        <div class="seg-group zoom-group" title="スライドの文字・表示サイズを切り替え">
+          <button class="seg-btn active" data-zoom="100%">標準</button>
+          <button class="seg-btn" data-zoom="120%">大きめ</button>
+          <button class="seg-btn" data-zoom="140%">特大</button>
+        </div>
       </div>
 
       <div class="toolbar-group">
@@ -633,6 +658,13 @@
   const FIELDS = DATA.fields;
   const FIELD_ORDER = ["A", "B", "C", "D", "E", "F"];
 
+  // Cropped viewBox for content pages (original content spans x: 51..791.1, y: 33.8..570.0)
+  // Trimming outer whitespace boosts text & diagram readability by ~10% with zero layout overlap!
+  const CROP_X = 39;
+  const CROP_Y = 22;
+  const CROP_W = 764;
+  const CROP_H = 556;
+
   let activeField = "A";
   let blankMode = "both"; // "both" | "red"
   let singleMode = false;
@@ -650,6 +682,18 @@
       pg[3].map(t => t[0]).join(" ").toLowerCase()
     );
   });
+
+  // Helper: detect cover/chapter-divider pages that have a full-bleed background rect
+  function isFullBleedPage(pg) {
+    const [pw, ph, shapes] = pg;
+    for (let i = 0; i < shapes.length; i++) {
+      const s = shapes[i];
+      if (s[0] === 0 && s[1] <= 2 && s[2] <= 2 && s[3] >= pw - 5 && s[4] >= ph - 5) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   // DOM refs
   const tabsBar = document.getElementById("tabsBar");
@@ -727,9 +771,14 @@
     const pg = FIELDS[fid].pages[pIdx];
     const [pw, ph, shapes, texts] = pg;
     const revSet = revealedState[fid];
+    const fullBleed = isFullBleedPage(pg);
+
+    const vb = fullBleed
+      ? `0 0 ${pw} ${ph}`
+      : `${CROP_X} ${CROP_Y} ${CROP_W} ${CROP_H}`;
 
     const svg = createSvgEl("svg", {
-      viewBox: `0 0 ${pw} ${ph}`,
+      viewBox: vb,
       preserveAspectRatio: "xMidYMid meet"
     });
 
@@ -741,7 +790,6 @@
     for (let i = 0; i < shapes.length; i++) {
       const s = shapes[i];
       if (s[0] === 0) {
-        // rect: [0, x, y, w, h, fillIdx, strokeIdx, lw, (fa, sa, dash)]
         const attrs = {
           x: s[1], y: s[2], width: Math.max(0, s[3]), height: Math.max(0, s[4]),
           fill: s[5] >= 0 ? PAL[s[5]] : "none",
@@ -755,7 +803,6 @@
         }
         shapeLayer.appendChild(createSvgEl("rect", attrs));
       } else {
-        // path: [1, d, fillIdx, strokeIdx, lw, (fa, sa, dash, eo)]
         const attrs = {
           d: s[1],
           fill: s[2] >= 0 ? PAL[s[2]] : "none",
@@ -783,7 +830,6 @@
 
     for (let i = 0; i < texts.length; i++) {
       const t = texts[i];
-      // [txt, x0, by, sz, colIdx, bold, btype, x1, y0, y1, (rot)]
       const txt = t[0], x0 = t[1], by = t[2], sz = t[3], col = PAL[t[4]] || "#1f2937";
       const isBold = t[5], btype = t[6], x1 = t[7], y0 = t[8], y1 = t[9];
       const rot = t.length > 10 ? t[10] : 0;
@@ -815,7 +861,7 @@
           tabindex: "0"
         });
 
-        const bw = Math.max(x1 - x0 + 4, 20);
+        const bw = Math.max(x1 - x0 + 4, 22);
         const bh = Math.max(y1 - y0 + 3, sz + 3);
         const rx = x0 - 2;
         const ry = y0 - 1.5;
@@ -827,8 +873,8 @@
         const qText = createSvgEl("text", {
           class: "blank-q",
           x: rx + bw / 2,
-          y: ry + bh / 2 + Math.min(sz * 0.34, 4.2),
-          "font-size": Math.max(8, Math.min(sz * 0.88, 11.5)),
+          y: ry + bh / 2 + Math.min(sz * 0.35, 4.5),
+          "font-size": Math.max(9.5, Math.min(sz * 0.92, 13)),
           "text-anchor": "middle"
         });
         qText.textContent = "?";
@@ -857,10 +903,11 @@
       }
     }
     svg.appendChild(textLayer);
+    stage.classList.remove("placeholder-content", "placeholder-full");
     stage.innerHTML = "";
     stage.appendChild(svg);
 
-    // Measure actual rendered text width so pink cover NEVER lets characters poke out
+    // Measure actual rendered text width so pink cover never lets characters poke out
     requestAnimationFrame(() => {
       for (let i = 0; i < blanksToMeasure.length; i++) {
         const m = blanksToMeasure[i];
@@ -1018,16 +1065,13 @@
     currentSlideIdx = 0;
     const f = FIELDS[fid];
 
-    // Update active tab UI
     tabsBar.querySelectorAll(".field-tab").forEach(b => {
       b.classList.toggle("active", b.dataset.fid === fid);
     });
 
-    // Header
     fieldTitle.textContent = f.name;
     fieldMeta.textContent = `全${f.pages.length}ページ収録｜赤字ブランク：${f.redCount}箇所／太字ブランク：${f.boldCount}箇所（合計 ${f.redCount + f.boldCount}箇所）`;
 
-    // Chapter Quick Nav
     chapterNav.innerHTML = "";
     f.chapters.forEach(ch => {
       const pill = document.createElement("button");
@@ -1059,7 +1103,6 @@
       chapterNav.appendChild(pill);
     });
 
-    // Build slide cards (SVG lazy-loaded via IntersectionObserver)
     initObserver();
     slidesContainer.innerHTML = "";
     const frag = document.createDocumentFragment();
@@ -1068,6 +1111,7 @@
       const pg = f.pages[pIdx];
       const pRed = pg[4], pBold = pg[5];
       const chLabel = getChapterForPage(fid, pIdx);
+      const fullBleed = isFullBleedPage(pg);
 
       const card = document.createElement("section");
       card.className = "slide-card";
@@ -1104,8 +1148,8 @@
       bar.appendChild(actions);
 
       const stage = document.createElement("div");
-      stage.className = "slide-stage";
-      stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94A3B8;font-size:13px;">スライド P.${pIdx + 1} を読み込み中...</div>`;
+      stage.className = "slide-stage " + (fullBleed ? "placeholder-full" : "placeholder-content");
+      stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94A3B8;font-size:14px;">スライド P.${pIdx + 1} を読み込み中...</div>`;
 
       card.appendChild(bar);
       card.appendChild(stage);
@@ -1114,7 +1158,6 @@
 
     slidesContainer.appendChild(frag);
 
-    // Observe all cards and eagerly render first 3
     const cards = slidesContainer.querySelectorAll(".slide-card");
     cards.forEach((c, idx) => {
       if (idx < 3) {
@@ -1153,6 +1196,15 @@
     updateProgress();
   });
 
+  // Zoom switcher
+  document.querySelectorAll(".zoom-group .seg-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+      document.documentElement.style.setProperty("--slide-zoom", this.dataset.zoom);
+      document.querySelectorAll(".zoom-group .seg-btn").forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+    });
+  });
+
   document.getElementById("btnHideField").addEventListener("click", () => setFieldBlanks(activeField, false));
   document.getElementById("btnShowField").addEventListener("click", () => setFieldBlanks(activeField, true));
 
@@ -1180,14 +1232,12 @@
     }
   });
 
-  // Keyboard arrows in single-slide mode
   document.addEventListener("keydown", (e) => {
     if (!singleMode || document.activeElement === searchInput) return;
     if (e.key === "ArrowLeft") btnPrevSlide.click();
     else if (e.key === "ArrowRight") btnNextSlide.click();
   });
 
-  // Search filter
   let searchTimer = null;
   searchInput.addEventListener("input", () => {
     searchQuery = searchInput.value;
@@ -1206,7 +1256,6 @@
     applyVisibility();
   });
 
-  // Print: force render all pages in active field before printing
   document.getElementById("btnPrint").addEventListener("click", () => {
     slidesContainer.querySelectorAll(".slide-card").forEach(c => {
       if (!c.dataset.rendered) {
@@ -1216,7 +1265,6 @@
     setTimeout(() => window.print(), 250);
   });
 
-  // Back to top button
   window.addEventListener("scroll", () => {
     fabTop.classList.toggle("show", window.scrollY > 400);
   }, { passive: true });
